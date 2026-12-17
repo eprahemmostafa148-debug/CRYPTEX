@@ -3,7 +3,7 @@
 // Backend API Integration
 // =================================
 
-const CRYPTEX_API = "http://127.0.0.1:8000";
+const CRYPTEX_API = "https://cryptex-jet.vercel.app";
 
 // Stores the last analyzed Hill matrix
 let workspaceHillAnalyzedMatrix = null;
