@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRYPTEX | Algorithm Comparison</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .comparison-container {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #111F32;
+            border-radius: 12px;
+            overflow: hidden;
+            min-width: 750px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid #26384C;
+            color: #E8F0F7;
+        }
+
+        .comparison-table th {
+            background: #14263B;
+            color: #20C982;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .comparison-table tr:hover td {
+            background: #182D43;
+        }
+
+        .comparison-table td:first-child {
+            color: #20C982;
+            font-weight: 600;
+        }
+
+        .comparison-note {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 20px;
+            background: #111F32;
+            border: 1px solid #26384C;
+            border-radius: 10px;
+            color: #91A4B8;
+            line-height: 1.7;
+        }
+
+        .comparison-note strong {
+            color: #20C982;
+        }
+
+        .comparison-intro {
+            color: #91A4B8;
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="workspace.html">Workspace</a>
+        </nav>
+
+        <a href="dashboard.html" class="nav-button">
+            Dashboard
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- Page Heading -->
+
+        <section class="algorithms-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    CRYPTEX KNOWLEDGE CENTER
+                </span>
+
+                <h2>
+                    Algorithm <span>Comparison</span>
+                </h2>
+
+                <p class="comparison-intro">
+                    Compare seven cryptographic algorithms and understand
+                    their differences, security levels, and practical uses.
+                </p>
+
+            </div>
+
+
+            <!-- Comparison Table -->
+
+            <div class="comparison-container">
+
+                <table class="comparison-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Category</th>
+                            <th>Key Size</th>
+                            <th>Security</th>
+                            <th>Main Usage</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Caesar Cipher</td>
+                            <td>Classical</td>
+                            <td>Small Shift</td>
+                            <td>Very Low</td>
+                            <td>Basic Learning</td>
+                        </tr>
+
+                        <tr>
+                            <td>Playfair Cipher</td>
+                            <td>Classical</td>
+                            <td>Keyword</td>
+                            <td>Low</td>
+                            <td>Digraph Encryption</td>
+                        </tr>
+
+                        <tr>
+                            <td>Hill Cipher</td>
+                            <td>Classical</td>
+                            <td>Matrix Key</td>
+                            <td>Low</td>
+                            <td>Educational Encryption</td>
+                        </tr>
+
+                        <tr>
+                            <td>DES</td>
+                            <td>Symmetric</td>
+                            <td>64 Bits (56 Effective Bits)</td>
+                            <td>Low</td>
+                            <td>Legacy Encryption</td>
+                        </tr>
+
+                        <tr>
+                            <td>AES</td>
+                            <td>Symmetric</td>
+                            <td>128 / 192 / 256 Bits</td>
+                            <td>High</td>
+                            <td>Data Protection</td>
+                        </tr>
+
+                        <tr>
+                            <td>RSA</td>
+                            <td>Asymmetric</td>
+                            <td>2048+ Bits</td>
+                            <td>High</td>
+                            <td>Key Exchange & Digital Signatures</td>
+                        </tr>
+
+                        <tr>
+                            <td>Hashing</td>
+                            <td>Integrity</td>
+                            <td>No Key</td>
+                            <td>High</td>
+                            <td>Data Integrity</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+
+                <div class="comparison-note">
+
+                    <strong>Important Note:</strong>
+
+                    Security levels are general educational comparisons.
+                    Actual security depends on implementation, key management,
+                    configuration, and the threat model.
+
+                    <br><br>
+
+                    * Hashing is not encryption. It is used to verify data
+                    integrity. SHA-256, SHA-384, and SHA-512 are currently
+                    considered secure hash functions for general integrity
+                    applications.
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <p>Understand. Encrypt. Secure.</p>
+
+        <span class="copyright">
+            © 2026 CRYPTEX. All Rights Reserved.
+        </span>
+
+    </footer>
+
+</body>
+</html>

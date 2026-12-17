@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRYPTEX | Hash Functions</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .lesson-container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .lesson-section {
+            background: #14263B;
+            border: 1px solid #26384C;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .lesson-section h3 {
+            color: #20C982;
+            margin-bottom: 15px;
+        }
+
+        .lesson-section p,
+        .lesson-section li {
+            color: #91A4B8;
+            line-height: 1.8;
+        }
+
+        .lesson-section ul {
+            padding-left: 25px;
+        }
+
+        .lesson-section li {
+            margin-bottom: 8px;
+        }
+
+        .lesson-highlight {
+            background: #0A1626;
+            border-left: 4px solid #20C982;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 18px;
+            color: #E8F0F7;
+            line-height: 1.8;
+        }
+
+        .hash-example {
+            background: #0A1626;
+            border: 1px solid #26384C;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .hash-example span {
+            color: #20C982;
+            font-weight: bold;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+            color: #91A4B8;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #26384C;
+            padding: 13px;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            color: #20C982;
+            background: #0A1626;
+        }
+
+        .quiz-question {
+            margin-bottom: 25px;
+        }
+
+        .quiz-question h4 {
+            color: #E8F0F7;
+            margin-bottom: 12px;
+        }
+
+        .quiz-option {
+            display: block;
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 9px;
+            color: #91A4B8;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quiz-option:hover {
+            border-color: #20C982;
+        }
+
+        .quiz-option input {
+            margin-right: 8px;
+        }
+
+        .quiz-option.correct-answer {
+            border-color: #20C982;
+            background: rgba(32, 201, 130, 0.12);
+            color: #20C982;
+        }
+
+        .quiz-option.wrong-answer {
+            border-color: #F87171;
+            background: rgba(248, 113, 113, 0.12);
+            color: #F87171;
+        }
+
+        .quiz-feedback {
+            margin-top: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .quiz-button {
+            display: block;
+            margin: 25px auto 0;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #20C982;
+            color: #0A1626;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .quiz-button:hover {
+            opacity: 0.9;
+        }
+
+        #quizResult {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #20C982;
+        }
+
+        .lesson-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 35px 0;
+        }
+
+        .lesson-links a {
+            text-decoration: none;
+            color: #20C982;
+            border: 1px solid #20C982;
+            padding: 11px 20px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .lesson-links a:hover {
+            background: #20C982;
+            color: #0A1626;
+        }
+
+        @media (max-width: 600px) {
+            .lesson-section {
+                padding: 20px;
+            }
+
+            .comparison-table {
+                font-size: 13px;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 9px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="workspace.html">Workspace</a>
+        </nav>
+
+        <a href="learning.html" class="nav-button">
+            Learning Center
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <section class="algorithms-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    LESSON 05 / DATA INTEGRITY
+                </span>
+
+                <h2>
+                    Hash <span>Functions</span>
+                </h2>
+
+                <p class="learning-intro">
+                    Understand how hash functions transform data into
+                    fixed-length digital fingerprints and help protect
+                    information integrity.
+                </p>
+
+            </div>
+
+
+            <div class="lesson-container">
+
+
+                <!-- Section 1 -->
+                <div class="lesson-section">
+
+                    <h3>1. What Are Hash Functions?</h3>
+
+                    <p>
+                        A hash function is a mathematical algorithm that
+                        takes input data of any size and converts it into
+                        a fixed-length output called a hash value or digest.
+                    </p>
+
+                    <p>
+                        The same input always produces the same hash,
+                        while even a small change in the input usually
+                        produces a completely different output.
+                    </p>
+
+                    <div class="lesson-highlight">
+                        A hash function is designed to be a one-way process.
+                        It should be computationally infeasible to recover
+                        the original input from its hash value.
+                    </div>
+
+                </div>
+
+
+                <!-- Section 2 -->
+                <div class="lesson-section">
+
+                    <h3>2. How Does Hashing Work?</h3>
+
+                    <p>
+                        Hashing takes an original message as input,
+                        processes it through a hash algorithm, and
+                        produces a fixed-length digest.
+                    </p>
+
+                    <div class="hash-example">
+
+                        <p>
+                            <span>Original Message:</span>
+                            HELLO
+                        </p>
+
+                        <p style="text-align:center; color:#38BDF8;">
+                            ↓
+                        </p>
+
+                        <p>
+                            <span>Hash Algorithm:</span>
+                            SHA-256
+                        </p>
+
+                        <p style="text-align:center; color:#38BDF8;">
+                            ↓
+                        </p>
+
+                        <p>
+                            <span>Hash Output:</span>
+                            A fixed-length 256-bit digest
+                        </p>
+
+                    </div>
+
+                    <div class="lesson-highlight">
+                        Unlike encryption, hashing does not use a key
+                        to recover the original message. It is primarily
+                        used to verify data integrity.
+                    </div>
+
+                </div>
+
+
+                <!-- Section 3 -->
+                <div class="lesson-section">
+
+                    <h3>3. Important Properties of Hash Functions</h3>
+
+                    <ul>
+                        <li>
+                            <strong>Deterministic:</strong>
+                            The same input always produces the same hash.
+                        </li>
+
+                        <li>
+                            <strong>Fixed-Length Output:</strong>
+                            The output has a fixed size regardless of input length.
+                        </li>
+
+                        <li>
+                            <strong>Preimage Resistance:</strong>
+                            It should be extremely difficult to find the
+                            original input from a given hash.
+                        </li>
+
+                        <li>
+                            <strong>Second Preimage Resistance:</strong>
+                            It should be difficult to find another input
+                            that produces the same hash as a given input.
+                        </li>
+
+                        <li>
+                            <strong>Collision Resistance:</strong>
+                            It should be difficult to find any two different
+                            inputs that produce the same hash.
+                        </li>
+
+                        <li>
+                            <strong>Avalanche Effect:</strong>
+                            A small input change should produce a significantly
+                            different hash output.
+                        </li>
+                    </ul>
+
+                </div>
+
+
+                <!-- Section 4 -->
+                <div class="lesson-section">
+
+                    <h3>4. SHA (Secure Hash Algorithm)</h3>
+
+                    <p>
+                        SHA is a family of cryptographic hash algorithms
+                        designed to generate secure message digests.
+                        CRYPTEX supports three commonly used SHA-2 variants.
+                    </p>
+
+                    <table class="comparison-table">
+
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Output Size</th>
+                            <th>Digest Length</th>
+                        </tr>
+
+                        <tr>
+                            <td>SHA-256</td>
+                            <td>256 Bits</td>
+                            <td>64 Hex Characters</td>
+                        </tr>
+
+                        <tr>
+                            <td>SHA-384</td>
+                            <td>384 Bits</td>
+                            <td>96 Hex Characters</td>
+                        </tr>
+
+                        <tr>
+                            <td>SHA-512</td>
+                            <td>512 Bits</td>
+                            <td>128 Hex Characters</td>
+                        </tr>
+
+                    </table>
+
+                    <div class="lesson-highlight">
+                        SHA-256, SHA-384, and SHA-512 belong to the
+                        SHA-2 family and are widely used in modern
+                        security applications.
+                    </div>
+
+                </div>
+
+
+                <!-- Section 5 -->
+                <div class="lesson-section">
+
+                    <h3>5. Hashing vs Encryption</h3>
+
+                    <p>
+                        Hashing and encryption are both important
+                        cryptographic techniques, but they serve
+                        different purposes.
+                    </p>
+
+                    <table class="comparison-table">
+
+                        <tr>
+                            <th>Feature</th>
+                            <th>Hashing</th>
+                            <th>Encryption</th>
+                        </tr>
+
+                        <tr>
+                            <td>Purpose</td>
+                            <td>Data Integrity</td>
+                            <td>Confidentiality</td>
+                        </tr>
+
+                        <tr>
+                            <td>Keys</td>
+                            <td>No key in ordinary hash functions</td>
+                            <td>Uses encryption keys</td>
+                        </tr>
+
+                        <tr>
+                            <td>Reversible</td>
+                            <td>No</td>
+                            <td>Yes, with the correct key</td>
+                        </tr>
+
+                        <tr>
+                            <td>Output</td>
+                            <td>Fixed-length digest</td>
+                            <td>Encrypted data</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Section 6 -->
+                <div class="lesson-section">
+
+                    <h3>6. Real-World Applications</h3>
+
+                    <ul>
+                        <li>
+                            <strong>Data Integrity:</strong>
+                            Checking whether a file has been modified.
+                        </li>
+
+                        <li>
+                            <strong>Digital Signatures:</strong>
+                            Hashing messages before signing them.
+                        </li>
+
+                        <li>
+                            <strong>File Verification:</strong>
+                            Comparing file hashes to verify downloads.
+                        </li>
+
+                        <li>
+                            <strong>Password Storage:</strong>
+                            Using dedicated password hashing algorithms
+                            to protect stored passwords.
+                        </li>
+
+                        <li>
+                            <strong>Blockchain:</strong>
+                            Connecting blocks and protecting transaction data.
+                        </li>
+                    </ul>
+
+                </div>
+
+
+                <!-- Section 7 -->
+                <div class="lesson-section">
+
+                    <h3>7. Password Hashing</h3>
+
+                    <p>
+                        Websites should not store users' passwords as
+                        plain text. Instead, they should use dedicated
+                        password hashing algorithms.
+                    </p>
+
+                    <p>
+                        Algorithms such as Argon2id, bcrypt, and scrypt
+                        are designed specifically for password storage.
+                    </p>
+
+                    <div class="lesson-highlight">
+                        Important: SHA-256 is a cryptographic hash function,
+                        but it should not be used alone for storing passwords.
+                        Dedicated password hashing algorithms are safer
+                        because they include features such as salting
+                        and configurable computational cost.
+                    </div>
+
+                </div>
+
+
+                <!-- Section 8 -->
+                <div class="lesson-section">
+
+                    <h3>8. Knowledge Check</h3>
+
+                    <p>
+                        Test your understanding of hash functions
+                        by answering the following questions.
+                    </p>
+
+
+                    <div class="quiz-question">
+
+                        <h4>Q1. What is the main purpose of a hash function?</h4>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q1" value="a">
+                            Encrypting data for confidentiality
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q1" value="b">
+                            Producing a fixed-length digest
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q1" value="c">
+                            Recovering the original message
+                        </label>
+
+                        <div class="quiz-feedback" id="feedback1"></div>
+
+                    </div>
+
+
+                    <div class="quiz-question">
+
+                        <h4>Q2. Which SHA algorithm produces a 256-bit digest?</h4>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q2" value="a">
+                            SHA-128
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q2" value="b">
+                            SHA-512
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q2" value="c">
+                            SHA-256
+                        </label>
+
+                        <div class="quiz-feedback" id="feedback2"></div>
+
+                    </div>
+
+
+                    <div class="quiz-question">
+
+                        <h4>Q3. Is a normal cryptographic hash function reversible?</h4>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q3" value="a">
+                            Yes, using a public key
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q3" value="b">
+                            No, it is designed as a one-way process
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q3" value="c">
+                            Yes, using the same hash function
+                        </label>
+
+                        <div class="quiz-feedback" id="feedback3"></div>
+
+                    </div>
+
+
+                    <div class="quiz-question">
+
+                        <h4>Q4. Which property makes small input changes produce very different hashes?</h4>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q4" value="a">
+                            Avalanche Effect
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q4" value="b">
+                            Key Exchange
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q4" value="c">
+                            Data Compression
+                        </label>
+
+                        <div class="quiz-feedback" id="feedback4"></div>
+
+                    </div>
+
+
+                    <div class="quiz-question">
+
+                        <h4>Q5. Which algorithms are designed specifically for password hashing?</h4>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q5" value="a">
+                            DES and AES
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q5" value="b">
+                            Caesar and Playfair
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q5" value="c">
+                            Argon2id, bcrypt, and scrypt
+                        </label>
+
+                        <div class="quiz-feedback" id="feedback5"></div>
+
+                    </div>
+
+
+                    <button class="quiz-button" onclick="checkQuiz()">
+                        Submit Answers
+                    </button>
+
+                    <div id="quizResult"></div>
+
+                </div>
+
+
+                <div class="lesson-links">
+
+                    <a href="learning.html">
+                        Back to Learning Center
+                    </a>
+
+                    <a href="workspace.html">
+                        Try Hashing in Workspace
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <p>Understand. Encrypt. Secure.</p>
+
+        <span class="copyright">
+            © 2026 CRYPTEX. All Rights Reserved.
+        </span>
+
+    </footer>
+
+
+    <script>
+
+        function checkQuiz() {
+
+            const answers = {
+                q1: "b",
+                q2: "c",
+                q3: "b",
+                q4: "a",
+                q5: "c"
+            };
+
+            const explanations = {
+                q1: "A hash function produces a fixed-length digest from input data.",
+                q2: "SHA-256 produces a 256-bit digest.",
+                q3: "A cryptographic hash function is designed to be a one-way process.",
+                q4: "The Avalanche Effect means a small input change produces a significantly different hash.",
+                q5: "Argon2id, bcrypt, and scrypt are designed specifically for password hashing."
+            };
+
+            let score = 0;
+            let unanswered = false;
+
+            for (let i = 1; i <= 5; i++) {
+
+                const questionName = "q" + i;
+                const selected = document.querySelector(
+                    'input[name="' + questionName + '"]:checked'
+                );
+
+                const options = document.querySelectorAll(
+                    'input[name="' + questionName + '"]'
+                );
+
+                const feedback = document.getElementById(
+                    "feedback" + i
+                );
+
+                options.forEach(option => {
+
+                    const label = option.closest(".quiz-option");
+
+                    label.classList.remove(
+                        "correct-answer",
+                        "wrong-answer"
+                    );
+
+                });
+
+                feedback.textContent = "";
+
+                if (!selected) {
+                    unanswered = true;
+                    continue;
+                }
+
+                const correctAnswer = answers[questionName];
+
+                options.forEach(option => {
+
+                    const label = option.closest(".quiz-option");
+
+                    if (option.value === correctAnswer) {
+                        label.classList.add("correct-answer");
+                    }
+
+                    if (
+                        option.checked &&
+                        option.value !== correctAnswer
+                    ) {
+                        label.classList.add("wrong-answer");
+                    }
+
+                });
+
+                if (selected.value === correctAnswer) {
+
+                    score++;
+
+                    feedback.textContent =
+                        "Correct! " + explanations[questionName];
+
+                    feedback.style.color = "#20C982";
+
+                } else {
+
+                    feedback.textContent =
+                        "Incorrect. Correct answer: " +
+                        correctAnswer.toUpperCase() +
+                        ". " + explanations[questionName];
+
+                    feedback.style.color = "#F87171";
+
+                }
+
+            }
+
+            const result = document.getElementById("quizResult");
+
+            if (unanswered) {
+
+                result.textContent =
+                    "Please answer all questions before submitting.";
+
+                result.style.color = "#FF9F43";
+
+                return;
+
+            }
+
+            result.textContent =
+                "Your Score: " + score + " / 5";
+
+            if (score === 5) {
+
+                result.textContent += " - Excellent Work!";
+
+            } else if (score >= 3) {
+
+                result.textContent += " - Good Job!";
+
+            } else {
+
+                result.textContent += " - Keep Practicing!";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

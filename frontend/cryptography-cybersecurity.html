@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRYPTEX | Cryptography in Cybersecurity</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .lesson-container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .lesson-section {
+            background: #14263B;
+            border: 1px solid #26384C;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .lesson-section h3 {
+            color: #20C982;
+            margin-bottom: 15px;
+        }
+
+        .lesson-section p,
+        .lesson-section li {
+            color: #91A4B8;
+            line-height: 1.8;
+        }
+
+        .lesson-section ul {
+            padding-left: 25px;
+        }
+
+        .lesson-section li {
+            margin-bottom: 10px;
+        }
+
+        .lesson-highlight {
+            background: #0A1626;
+            border-left: 4px solid #20C982;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 18px;
+            color: #E8F0F7;
+            line-height: 1.8;
+        }
+
+        .security-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .flow-card {
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .flow-card h4 {
+            color: #20C982;
+            margin-bottom: 10px;
+        }
+
+        .flow-card p {
+            font-size: 14px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+            color: #91A4B8;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #26384C;
+            padding: 13px;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            color: #20C982;
+            background: #0A1626;
+        }
+
+        .quiz-question {
+            margin-bottom: 25px;
+        }
+
+        .quiz-question h4 {
+            color: #E8F0F7;
+            margin-bottom: 12px;
+        }
+
+        .quiz-option {
+            display: block;
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 9px;
+            color: #91A4B8;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quiz-option:hover {
+            border-color: #20C982;
+        }
+
+        .quiz-option input {
+            margin-right: 8px;
+        }
+
+        .quiz-option.correct-answer {
+            border-color: #20C982;
+            background: rgba(32, 201, 130, 0.12);
+            color: #20C982;
+        }
+
+        .quiz-option.wrong-answer {
+            border-color: #F87171;
+            background: rgba(248, 113, 113, 0.12);
+            color: #F87171;
+        }
+
+        .quiz-feedback {
+            margin-top: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .quiz-button {
+            display: block;
+            margin: 25px auto 0;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #20C982;
+            color: #0A1626;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .quiz-button:hover {
+            opacity: 0.9;
+        }
+
+        #quizResult {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #20C982;
+        }
+
+        .lesson-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 35px 0;
+        }
+
+        .lesson-links a {
+            text-decoration: none;
+            color: #20C982;
+            border: 1px solid #20C982;
+            padding: 11px 20px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .lesson-links a:hover {
+            background: #20C982;
+            color: #0A1626;
+        }
+
+        @media (max-width: 600px) {
+            .lesson-section {
+                padding: 20px;
+            }
+
+            .comparison-table {
+                font-size: 13px;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 9px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="workspace.html">Workspace</a>
+        </nav>
+
+        <a href="learning.html" class="nav-button">
+            Learning Center
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <section class="algorithms-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    LESSON 06 / SECURITY APPLICATIONS
+                </span>
+
+                <h2>
+                    Cryptography in <span>Cybersecurity</span>
+                </h2>
+
+                <p class="learning-intro">
+                    Discover how cryptographic techniques protect
+                    communication, identities, passwords, websites,
+                    and sensitive digital information.
+                </p>
+
+            </div>
+
+
+            <div class="lesson-container">
+
+
+                <!-- Section 1 -->
+                <div class="lesson-section">
+
+                    <h3>1. Why Is Cryptography Important in Cybersecurity?</h3>
+
+                    <p>
+                        Cryptography is one of the main foundations of
+                        cybersecurity. It uses mathematical techniques
+                        to protect information from unauthorized access,
+                        modification, and misuse.
+                    </p>
+
+                    <p>
+                        Organizations use cryptography to protect user data,
+                        secure online transactions, verify identities,
+                        and establish trusted communication.
+                    </p>
+
+                    <div class="lesson-highlight">
+                        Cryptography helps achieve three important security
+                        goals: Confidentiality, Integrity, and Authentication.
+                    </div>
+
+                </div>
+
+
+                <!-- Section 2 -->
+                <div class="lesson-section">
+
+                    <h3>2. HTTPS and TLS</h3>
+
+                    <p>
+                        HTTPS is the secure version of HTTP. It uses
+                        Transport Layer Security (TLS) to protect
+                        communication between a web browser and a server.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Confidentiality:</strong>
+                            Encryption helps prevent others from reading
+                            transmitted information.
+                        </li>
+
+                        <li>
+                            <strong>Integrity:</strong>
+                            Cryptographic protection helps detect
+                            unauthorized changes to transmitted data.
+                        </li>
+
+                        <li>
+                            <strong>Authentication:</strong>
+                            Digital certificates help the browser verify
+                            the identity of the website.
+                        </li>
+                    </ul>
+
+                    <div class="security-flow">
+
+                        <div class="flow-card">
+                            <h4>1. Browser</h4>
+                            <p>
+                                The user opens a secure website.
+                            </p>
+                        </div>
+
+                        <div class="flow-card">
+                            <h4>2. TLS Handshake</h4>
+                            <p>
+                                The browser and server establish
+                                secure communication.
+                            </p>
+                        </div>
+
+                        <div class="flow-card">
+                            <h4>3. Secure Channel</h4>
+                            <p>
+                                Encrypted data is exchanged between
+                                both sides.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Section 3 -->
+                <div class="lesson-section">
+
+                    <h3>3. Password Protection</h3>
+
+                    <p>
+                        Passwords are used to authenticate users and
+                        provide access to digital systems.
+                        However, storing passwords as plain text
+                        creates a serious security risk.
+                    </p>
+
+                    <ul>
+                        <li>
+                            Passwords should be stored using dedicated
+                            password hashing algorithms.
+                        </li>
+
+                        <li>
+                            A unique salt should be used for each password.
+                        </li>
+
+                        <li>
+                            Strong password policies help reduce
+                            guessing and brute-force attacks.
+                        </li>
+
+                        <li>
+                            Multi-factor authentication adds another
+                            layer of protection.
+                        </li>
+                    </ul>
+
+                    <div class="lesson-highlight">
+                        Algorithms such as Argon2id, bcrypt, and scrypt
+                        are designed for secure password storage.
+                    </div>
+
+                </div>
+
+
+                <!-- Section 4 -->
+                <div class="lesson-section">
+
+                    <h3>4. Digital Signatures</h3>
+
+                    <p>
+                        A digital signature is a cryptographic mechanism
+                        used to verify the authenticity and integrity
+                        of digital messages or documents.
+                    </p>
+
+                    <p>
+                        The sender creates a signature using a private key.
+                        The receiver verifies it using the corresponding
+                        public key.
+                    </p>
+
+                    <div class="security-flow">
+
+                        <div class="flow-card">
+                            <h4>1. Message</h4>
+                            <p>
+                                The sender prepares a digital message.
+                            </p>
+                        </div>
+
+                        <div class="flow-card">
+                            <h4>2. Signing</h4>
+                            <p>
+                                The sender creates a signature
+                                using a private key.
+                            </p>
+                        </div>
+
+                        <div class="flow-card">
+                            <h4>3. Verification</h4>
+                            <p>
+                                The receiver verifies the signature
+                                using the public key.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="lesson-highlight">
+                        Digital signatures help provide authentication,
+                        integrity, and evidence of the signer's approval.
+                    </div>
+
+                </div>
+
+
+                <!-- Section 5 -->
+                <div class="lesson-section">
+
+                    <h3>5. Digital Certificates and PKI</h3>
+
+                    <p>
+                        A digital certificate is an electronic document
+                        that connects a public key to an identity.
+                    </p>
+
+                    <p>
+                        Certificates are commonly issued and digitally
+                        signed by trusted Certificate Authorities (CAs).
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>Public Key:</strong>
+                            The key associated with the certificate owner.
+                        </li>
+
+                        <li>
+                            <strong>Certificate Authority:</strong>
+                            A trusted organization that issues or signs
+                            digital certificates.
+                        </li>
+
+                        <li>
+                            <strong>PKI:</strong>
+                            Public Key Infrastructure is the system
+                            of technologies, policies, and processes
+                            used to manage digital certificates and keys.
+                        </li>
+                    </ul>
+
+                </div>
+
+
+                <!-- Section 6 -->
+                <div class="lesson-section">
+
+                    <h3>6. Secure Messaging and Data Protection</h3>
+
+                    <p>
+                        Cryptography is used in messaging applications
+                        and cloud services to protect private information.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>End-to-End Encryption:</strong>
+                            Helps ensure that only the communicating
+                            participants can read message contents.
+                        </li>
+
+                        <li>
+                            <strong>File Encryption:</strong>
+                            Protects sensitive documents stored on devices
+                            or transferred over networks.
+                        </li>
+
+                        <li>
+                            <strong>Data Integrity:</strong>
+                            Hash functions help detect unexpected
+                            changes to files and messages.
+                        </li>
+
+                        <li>
+                            <strong>Key Management:</strong>
+                            Secure generation, storage, exchange,
+                            and replacement of cryptographic keys.
+                        </li>
+                    </ul>
+
+                </div>
+
+
+                <!-- Section 7 -->
+                <div class="lesson-section">
+
+                    <h3>7. Cryptography and Common Cybersecurity Goals</h3>
+
+                    <table class="comparison-table">
+
+                        <tr>
+                            <th>Security Goal</th>
+                            <th>Cryptographic Technique</th>
+                            <th>Purpose</th>
+                        </tr>
+
+                        <tr>
+                            <td>Confidentiality</td>
+                            <td>Encryption</td>
+                            <td>Protect information from unauthorized reading.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Integrity</td>
+                            <td>Hash Functions / MAC</td>
+                            <td>Detect unauthorized data modification.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Authentication</td>
+                            <td>Certificates / Digital Signatures</td>
+                            <td>Verify identities and message origins.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Non-Repudiation</td>
+                            <td>Digital Signatures</td>
+                            <td>Provide evidence that a message was signed.</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Section 8 -->
+                <div class="lesson-section">
+
+                    <h3>8. Knowledge Check</h3>
+
+                    <p>
+                        Test your understanding of cryptography
+                        in cybersecurity.
+                    </p>
+
+
+                    <div class="quiz-question">
+
+                        <h4>Q1. What is the main purpose of HTTPS?</h4>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q1" value="a">
+                            To make websites load faster
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q1" value="b">
+                            To secure communication between browser and server
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q1" value="c">
+                            To replace all passwords
+                        </label>
+
+                        <div class="quiz-feedback" id="feedback1"></div>
+
+                    </div>
+
+
+                    <div class="quiz-question">
+
+                        <h4>Q2. Which algorithms are designed for password hashing?</h4>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q2" value="a">
+                            DES and AES
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q2" value="b">
+                            Caesar and Hill
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q2" value="c">
+                            Argon2id, bcrypt, and scrypt
+                        </label>
+
+                        <div class="quiz-feedback" id="feedback2"></div>
+
+                    </div>
+
+
+                    <div class="quiz-question">
+
+                        <h4>Q3. Which key is used to create a digital signature?</h4>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q3" value="a">
+                            Private Key
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q3" value="b">
+                            Public Key
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q3" value="c">
+                            No Key
+                        </label>
+
+                        <div class="quiz-feedback" id="feedback3"></div>
+
+                    </div>
+
+
+                    <div class="quiz-question">
+
+                        <h4>Q4. What does a digital certificate connect?</h4>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q4" value="a">
+                            A password to a username
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q4" value="b">
+                            A public key to an identity
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q4" value="c">
+                            An IP address to a file
+                        </label>
+
+                        <div class="quiz-feedback" id="feedback4"></div>
+
+                    </div>
+
+
+                    <div class="quiz-question">
+
+                        <h4>Q5. Which technique helps verify data integrity?</h4>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q5" value="a">
+                            Data Compression
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q5" value="b">
+                            Screen Lock
+                        </label>
+
+                        <label class="quiz-option">
+                            <input type="radio" name="q5" value="c">
+                            Hash Functions
+                        </label>
+
+                        <div class="quiz-feedback" id="feedback5"></div>
+
+                    </div>
+
+
+                    <button class="quiz-button" onclick="checkQuiz()">
+                        Submit Answers
+                    </button>
+
+                    <div id="quizResult"></div>
+
+                </div>
+
+
+                <div class="lesson-links">
+
+                    <a href="learning.html">
+                        Back to Learning Center
+                    </a>
+
+                    <a href="workspace.html">
+                        Explore Algorithms
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <p>Understand. Encrypt. Secure.</p>
+
+        <span class="copyright">
+            © 2026 CRYPTEX. All Rights Reserved.
+        </span>
+
+    </footer>
+
+
+    <script>
+
+        function checkQuiz() {
+
+            const answers = {
+                q1: "b",
+                q2: "c",
+                q3: "a",
+                q4: "b",
+                q5: "c"
+            };
+
+            const explanations = {
+                q1: "HTTPS uses TLS to protect communication between a browser and a server.",
+                q2: "Argon2id, bcrypt, and scrypt are designed specifically for password hashing.",
+                q3: "The sender uses a private key to create a digital signature.",
+                q4: "A digital certificate connects a public key to an identity.",
+                q5: "Hash functions help detect unexpected changes to data."
+            };
+
+            let score = 0;
+            let unanswered = false;
+
+            for (let i = 1; i <= 5; i++) {
+
+                const questionName = "q" + i;
+
+                const selected = document.querySelector(
+                    'input[name="' + questionName + '"]:checked'
+                );
+
+                const options = document.querySelectorAll(
+                    'input[name="' + questionName + '"]'
+                );
+
+                const feedback = document.getElementById(
+                    "feedback" + i
+                );
+
+                options.forEach(option => {
+
+                    const label = option.closest(".quiz-option");
+
+                    label.classList.remove(
+                        "correct-answer",
+                        "wrong-answer"
+                    );
+
+                });
+
+                feedback.textContent = "";
+
+                if (!selected) {
+
+                    unanswered = true;
+                    continue;
+
+                }
+
+                const correctAnswer = answers[questionName];
+
+                options.forEach(option => {
+
+                    const label = option.closest(".quiz-option");
+
+                    if (option.value === correctAnswer) {
+
+                        label.classList.add("correct-answer");
+
+                    }
+
+                    if (
+                        option.checked &&
+                        option.value !== correctAnswer
+                    ) {
+
+                        label.classList.add("wrong-answer");
+
+                    }
+
+                });
+
+                if (selected.value === correctAnswer) {
+
+                    score++;
+
+                    feedback.textContent =
+                        "Correct! " + explanations[questionName];
+
+                    feedback.style.color = "#20C982";
+
+                } else {
+
+                    feedback.textContent =
+                        "Incorrect. Correct answer: " +
+                        correctAnswer.toUpperCase() +
+                        ". " + explanations[questionName];
+
+                    feedback.style.color = "#F87171";
+
+                }
+
+            }
+
+            const result = document.getElementById("quizResult");
+
+            if (unanswered) {
+
+                result.textContent =
+                    "Please answer all questions before submitting.";
+
+                result.style.color = "#FF9F43";
+
+                return;
+
+            }
+
+            result.textContent =
+                "Your Score: " + score + " / 5";
+
+            if (score === 5) {
+
+                result.textContent += " - Excellent Work!";
+
+            } else if (score >= 3) {
+
+                result.textContent += " - Good Job!";
+
+            } else {
+
+                result.textContent += " - Keep Practicing!";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

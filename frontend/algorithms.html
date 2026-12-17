@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRYPTEX | Algorithms</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .algorithm-preview {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 25px;
+            width: 100%;
+        }
+
+        .algorithm-preview .algorithm-item {
+            width: 280px;
+            max-width: 100%;
+            text-decoration: none;
+            display: block;
+        }
+
+        .algorithm-category {
+            scroll-margin-top: 110px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="algorithms.html">Algorithms</a>
+        </nav>
+
+        <a href="dashboard.html" class="nav-button">
+            Dashboard
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="algorithms-section">
+
+            <div class="section-heading">
+                <span class="section-label">
+                    CRYPTOGRAPHIC LIBRARY
+                </span>
+
+                <h2>
+                    Explore <span>Algorithms</span>
+                </h2>
+
+                <p>
+                    Discover how different cryptographic algorithms
+                    protect information and secure digital communication.
+                </p>
+            </div>
+
+
+            <!-- Classical Cryptography -->
+
+            <div class="section-heading algorithm-category" id="classical">
+                <h2>Classical <span>Cryptography</span></h2>
+                <p>Traditional techniques that introduced the science of encryption.</p>
+            </div>
+
+            <div class="algorithm-preview">
+
+                <a href="caesar.html" class="algorithm-item">
+                    <span class="algorithm-number">01 / CLASSICAL</span>
+                    <h3>Caesar Cipher</h3>
+                    <p>A substitution cipher that shifts letters by a fixed number.</p>
+                </a>
+
+                <a href="playfair.html" class="algorithm-item">
+                    <span class="algorithm-number">02 / CLASSICAL</span>
+                    <h3>Playfair Cipher</h3>
+                    <p>A digraph substitution cipher that encrypts pairs of letters.</p>
+                </a>
+
+                <a href="hill.html" class="algorithm-item">
+                    <span class="algorithm-number">03 / CLASSICAL</span>
+                    <h3>Hill Cipher</h3>
+                    <p>A matrix-based cipher that uses linear algebra for encryption.</p>
+                </a>
+
+            </div>
+
+
+            <!-- Symmetric Encryption -->
+
+            <div class="section-heading algorithm-category" id="symmetric" style="margin-top: 90px;">
+                <h2>Symmetric <span>Encryption</span></h2>
+                <p>Encryption and decryption use the same secret key.</p>
+            </div>
+
+            <div class="algorithm-preview">
+
+                <a href="des.html" class="algorithm-item">
+                    <span class="algorithm-number">04 / SYMMETRIC</span>
+                    <h3>DES</h3>
+                    <p>An older symmetric block cipher used for educational purposes.</p>
+                </a>
+
+                <a href="aes.html" class="algorithm-item">
+                    <span class="algorithm-number">05 / SYMMETRIC</span>
+                    <h3>AES</h3>
+                    <p>A modern symmetric encryption standard widely used today.</p>
+                </a>
+
+            </div>
+
+
+            <!-- Asymmetric Encryption -->
+
+            <div class="section-heading algorithm-category" id="asymmetric" style="margin-top: 90px;">
+                <h2>Asymmetric <span>Encryption</span></h2>
+                <p>Uses a public key and a private key for secure communication.</p>
+            </div>
+
+            <div class="algorithm-preview">
+
+                <a href="rsa.html" class="algorithm-item">
+                    <span class="algorithm-number">06 / ASYMMETRIC</span>
+                    <h3>RSA</h3>
+                    <p>A public-key cryptographic algorithm based on number theory.</p>
+                </a>
+
+            </div>
+
+
+            <!-- Data Integrity -->
+
+            <div class="section-heading algorithm-category" id="integrity" style="margin-top: 90px;">
+                <h2>Data <span>Integrity</span></h2>
+                <p>Techniques used to verify data integrity and detect changes.</p>
+            </div>
+
+            <div class="algorithm-preview">
+
+                <a href="hashing.html" class="algorithm-item">
+                    <span class="algorithm-number">07 / HASHING</span>
+                    <h3>Hashing</h3>
+                    <p>Transforms input data into a fixed-length hash value.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <p>Understand. Encrypt. Secure.</p>
+
+        <span class="copyright">
+            © 2026 CRYPTEX. All Rights Reserved.
+        </span>
+
+    </footer>
+
+</body>
+</html>

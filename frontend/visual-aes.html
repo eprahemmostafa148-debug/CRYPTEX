@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRYPTEX | AES Visualization</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .visual-container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .visual-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .visual-heading h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .visual-heading p {
+            color: #91A4B8;
+            line-height: 1.7;
+        }
+
+        .visual-card {
+            background: #14263B;
+            border: 1px solid #26384C;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .visual-card h2 {
+            margin-bottom: 20px;
+            font-size: 21px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #E8F0F7;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #26384C;
+            background: #0A1626;
+            color: #E8F0F7;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .visual-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .visual-buttons button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            background: #20C982;
+            color: #0A1626;
+        }
+
+        .visual-buttons button.secondary {
+            background: #26384C;
+            color: #E8F0F7;
+        }
+
+        .visual-buttons button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .status-message {
+            margin-top: 15px;
+            color: #91A4B8;
+            font-size: 14px;
+        }
+
+        .mode-label {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.1);
+            color: #38BDF8;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #91A4B8;
+            font-size: 14px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            background: #26384C;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #20C982;
+            transition: width 0.3s ease;
+        }
+
+        .stage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .stage-item {
+            background: #0A1626;
+            border: 1px solid #26384C;
+            padding: 15px;
+            border-radius: 9px;
+            text-align: center;
+            color: #91A4B8;
+            transition: 0.3s;
+        }
+
+        .stage-item strong {
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .stage-item.active {
+            border-color: #20C982;
+            color: #20C982;
+            background: rgba(32, 201, 130, 0.08);
+        }
+
+        .stage-item.completed {
+            border-color: #38BDF8;
+            color: #38BDF8;
+        }
+
+        .step-description {
+            color: #E8F0F7;
+            line-height: 1.8;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .step-details {
+            background: #0A1626;
+            padding: 16px;
+            border-radius: 9px;
+            border-left: 3px solid #20C982;
+            overflow-wrap: anywhere;
+            line-height: 1.8;
+        }
+
+        .step-details span {
+            color: #38BDF8;
+            font-weight: bold;
+        }
+
+        .matrix-container {
+            margin-top: 22px;
+            overflow-x: auto;
+        }
+
+        .matrix-title {
+            color: #91A4B8;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .aes-matrix {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(45px, 65px));
+            gap: 7px;
+            justify-content: center;
+        }
+
+        .matrix-cell {
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 6px;
+            padding: 12px 5px;
+            text-align: center;
+            color: #38BDF8;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .final-result {
+            background: #0A1626;
+            border: 1px solid #20C982;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        .final-result h3 {
+            color: #20C982;
+            margin-bottom: 12px;
+        }
+
+        .final-result p {
+            color: #E8F0F7;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .visual-heading h1 {
+                font-size: 28px;
+            }
+
+            .visual-card {
+                padding: 18px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="workspace.html">Workspace</a>
+        </div>
+
+        <a href="dashboard.html" class="nav-button">Dashboard</a>
+
+    </nav>
+
+
+    <main class="visual-container">
+
+        <div class="visual-heading">
+            <span class="mode-label">INTERACTIVE VISUALIZATION</span>
+
+            <h1>AES Transformation</h1>
+
+            <p>
+                Explore the AES-128 transformation stages
+                through an interactive visual experience.
+            </p>
+        </div>
+
+
+        <!-- Input Configuration -->
+
+        <section class="visual-card">
+
+            <h2>Input Configuration</h2>
+
+            <div class="form-group">
+                <label for="aesMessage">Message</label>
+
+                <textarea id="aesMessage">HELLO CRYPTEX</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="aesVisualKey">AES-128 Key (16 characters)</label>
+
+                <input
+                    type="text"
+                    id="aesVisualKey"
+                    maxlength="16"
+                    value="1234567890123456">
+            </div>
+
+            <div class="visual-buttons">
+                <button onclick="startAESVisualization()">
+                    Start Visualization
+                </button>
+            </div>
+
+            <p class="status-message" id="aesStatus">
+                Enter your message and key to begin.
+            </p>
+
+        </section>
+
+
+        <!-- AES Process -->
+
+        <section class="visual-card">
+
+            <h2>AES Encryption Process</h2>
+
+            <div class="progress-info">
+                <span id="stepCounter">Step 0 of 40</span>
+                <span id="progressPercent">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+
+            <div class="stage-grid">
+
+                <div class="stage-item active" id="aes-stage-0">
+                    <strong>Input</strong>
+                    Plaintext
+                </div>
+
+                <div class="stage-item" id="aes-stage-1">
+                    <strong>Initial Key</strong>
+                    AddRoundKey
+                </div>
+
+                <div class="stage-item" id="aes-stage-2">
+                    <strong>SubBytes</strong>
+                    Substitution
+                </div>
+
+                <div class="stage-item" id="aes-stage-3">
+                    <strong>ShiftRows</strong>
+                    Row Shifting
+                </div>
+
+                <div class="stage-item" id="aes-stage-4">
+                    <strong>MixColumns</strong>
+                    Column Mixing
+                </div>
+
+                <div class="stage-item" id="aes-stage-5">
+                    <strong>AddRoundKey</strong>
+                    Round Key
+                </div>
+
+                <div class="stage-item" id="aes-stage-6">
+                    <strong>Final Round</strong>
+                    Round 10
+                </div>
+
+                <div class="stage-item" id="aes-stage-7">
+                    <strong>Output</strong>
+                    Ciphertext
+                </div>
+
+            </div>
+
+
+            <div class="step-description" id="stepDescription">
+                Start the visualization to explore AES transformations.
+            </div>
+
+            <div class="step-details" id="stepDetails">
+                <span>Details:</span> Waiting for input.
+            </div>
+
+
+            <div class="matrix-container">
+
+                <p class="matrix-title">AES State Matrix (Illustrative)</p>
+
+                <div class="aes-matrix" id="aesMatrix">
+
+                    <div class="matrix-cell">--</div>
+                    <div class="matrix-cell">--</div>
+                    <div class="matrix-cell">--</div>
+                    <div class="matrix-cell">--</div>
+
+                    <div class="matrix-cell">--</div>
+                    <div class="matrix-cell">--</div>
+                    <div class="matrix-cell">--</div>
+                    <div class="matrix-cell">--</div>
+
+                    <div class="matrix-cell">--</div>
+                    <div class="matrix-cell">--</div>
+                    <div class="matrix-cell">--</div>
+                    <div class="matrix-cell">--</div>
+
+                    <div class="matrix-cell">--</div>
+                    <div class="matrix-cell">--</div>
+                    <div class="matrix-cell">--</div>
+                    <div class="matrix-cell">--</div>
+
+                </div>
+
+            </div>
+
+
+            <div class="visual-buttons">
+
+                <button class="secondary" id="previousButton"
+                    onclick="previousAESStep()" disabled>
+                    Previous
+                </button>
+
+                <button id="playButton"
+                    onclick="playAES()" disabled>
+                    Play
+                </button>
+
+                <button class="secondary" id="pauseButton"
+                    onclick="pauseAES()" disabled>
+                    Pause
+                </button>
+
+                <button id="nextButton"
+                    onclick="nextAESStep()" disabled>
+                    Next
+                </button>
+
+                <button class="secondary" id="restartButton"
+                    onclick="restartAES()" disabled>
+                    Restart
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Final Result -->
+
+        <section class="visual-card">
+
+            <h2>Final Result</h2>
+
+            <div class="final-result" id="aesFinalResult">
+
+                <h3>Waiting for Completion</h3>
+
+                <p>
+                    The final encrypted message will appear
+                    after all visualization steps are completed.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <p>Understand. Encrypt. Secure.</p>
+
+        <p>© 2026 CRYPTEX. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <script src="js/aes.js"></script>
+
+    <script>
+
+        const aesStages = [
+
+            {
+                title: "Input Plaintext",
+                description: "The original message is prepared for AES encryption.",
+                details: "AES processes data in 128-bit blocks. The actual website encryption uses AES-GCM with a randomly generated initialization vector."
+            },
+
+            {
+                title: "Initial AddRoundKey",
+                description: "The initial state is combined with the initial round key.",
+                details: "Each byte of the state is combined with the corresponding round-key byte using XOR."
+            },
+
+            ...Array.from({ length: 9 }, (_, i) => ({
+
+                title: `Round ${i + 1} - SubBytes`,
+                description: "Each byte is replaced using the AES substitution table.",
+                details: "SubBytes applies a nonlinear substitution using the Rijndael S-box."
+            })),
+
+            ...Array.from({ length: 9 }, (_, i) => ({
+
+                title: `Round ${i + 1} - ShiftRows`,
+                description: "The rows of the state matrix are shifted cyclically.",
+                details: "The first row remains unchanged. The remaining rows are shifted left by one, two, and three positions."
+            })),
+
+            ...Array.from({ length: 9 }, (_, i) => ({
+
+                title: `Round ${i + 1} - MixColumns`,
+                description: "Each column is transformed using matrix multiplication.",
+                details: "MixColumns combines the four bytes of each column using arithmetic in GF(2^8)."
+            })),
+
+            ...Array.from({ length: 10 }, (_, i) => ({
+
+                title: `Round ${i + 1} - AddRoundKey`,
+                description: "The current state is combined with the round key.",
+                details: `The state bytes are XORed with round key ${i + 1}.`
+            })),
+
+            {
+                title: "Final Round",
+                description: "The final AES round completes the encryption transformations.",
+                details: "AES-128 uses 10 rounds. The final round includes SubBytes, ShiftRows, and AddRoundKey, without MixColumns."
+            },
+
+            {
+                title: "Encryption Output",
+                description: "The encryption process is completed.",
+                details: "The resulting encrypted data is ready. In this website, the actual output also contains the GCM initialization vector and authentication tag."
+            }
+
+        ];
+
+
+        let currentAESStep = 0;
+        let aesTimer = null;
+        let aesStarted = false;
+        let aesOutput = "";
+
+
+        function startAESVisualization() {
+
+            pauseAES();
+
+            const message =
+                document.getElementById("aesMessage").value;
+
+            const key =
+                document.getElementById("aesVisualKey").value;
+
+
+            if (!message.trim()) {
+
+                document.getElementById("aesStatus").textContent =
+                    "Please enter a message.";
+
+                return;
+            }
+
+
+            if (key.length !== 16) {
+
+                document.getElementById("aesStatus").textContent =
+                    "AES-128 key must contain exactly 16 characters.";
+
+                return;
+            }
+
+
+            try {
+
+                aesOutput = "PENDING";
+
+                // Reset visualization state.
+                aesStarted = true;
+                currentAESStep = 0;
+
+                document.getElementById("aesStatus").textContent =
+                    "AES visualization is ready. Use Next or Play to explore the steps.";
+
+                document.getElementById("previousButton").disabled = true;
+                document.getElementById("playButton").disabled = false;
+                document.getElementById("pauseButton").disabled = false;
+                document.getElementById("nextButton").disabled = false;
+                document.getElementById("restartButton").disabled = false;
+
+
+                // Keep the result hidden until the final step.
+                document.getElementById("aesFinalResult").innerHTML = `
+                    <h3>Waiting for Completion</h3>
+                    <p>The final encrypted message will appear after all visualization steps are completed.</p>
+                `;
+
+
+                // Create an illustrative state matrix from the message.
+                renderAESMatrix(message);
+
+                renderAESStep();
+
+            } catch (error) {
+
+                aesStarted = false;
+
+                document.getElementById("aesStatus").textContent =
+                    error.message || "Unable to start AES visualization.";
+
+            }
+
+        }
+
+
+        function renderAESMatrix(message) {
+
+            const matrix = document.getElementById("aesMatrix");
+
+            const bytes = new TextEncoder().encode(message);
+
+            let cells = "";
+
+            for (let i = 0; i < 16; i++) {
+
+                const value = bytes[i] ?? 0;
+
+                cells += `
+                    <div class="matrix-cell">
+                        ${value.toString(16).padStart(2, "0").toUpperCase()}
+                    </div>
+                `;
+
+            }
+
+            matrix.innerHTML = cells;
+
+        }
+
+
+        function renderAESStep() {
+
+            if (!aesStarted) return;
+
+            const total = aesStages.length;
+
+            const stage = aesStages[currentAESStep];
+
+
+            document.getElementById("stepCounter").textContent =
+                `Step ${currentAESStep + 1} of ${total}`;
+
+
+            const percentage = Math.round(
+                ((currentAESStep + 1) / total) * 100
+            );
+
+
+            document.getElementById("progressPercent").textContent =
+                `${percentage}%`;
+
+            document.getElementById("progressFill").style.width =
+                `${percentage}%`;
+
+
+            document.getElementById("stepDescription").innerHTML =
+                `<h3>${stage.title}</h3><p>${stage.description}</p>`;
+
+
+            document.getElementById("stepDetails").innerHTML =
+                `<span>Details:</span> ${stage.details}`;
+
+
+            document.querySelectorAll(".stage-item").forEach(item => {
+
+                item.classList.remove("active", "completed");
+
+            });
+
+
+            let activeStage = 0;
+
+            if (currentAESStep === 0) activeStage = 0;
+            else if (currentAESStep === 1) activeStage = 1;
+            else if (currentAESStep >= 2 && currentAESStep <= 10) activeStage = 2;
+            else if (currentAESStep >= 11 && currentAESStep <= 19) activeStage = 3;
+            else if (currentAESStep >= 20 && currentAESStep <= 28) activeStage = 4;
+            else if (currentAESStep >= 29 && currentAESStep <= 38) activeStage = 5;
+            else if (currentAESStep === 39) activeStage = 6;
+            else activeStage = 7;
+
+
+            for (let i = 0; i < activeStage; i++) {
+
+                document.getElementById(`aes-stage-${i}`)
+                    .classList.add("completed");
+
+            }
+
+
+            document.getElementById(`aes-stage-${activeStage}`)
+                .classList.add("active");
+
+
+            document.getElementById("previousButton").disabled =
+                currentAESStep === 0;
+
+            document.getElementById("nextButton").disabled =
+                currentAESStep === total - 1;
+
+
+            // Display the actual result only at the final step.
+            if (currentAESStep === total - 1) {
+
+                finishAESVisualization();
+
+            }
+
+        }
+
+
+        async function finishAESVisualization() {
+
+            if (aesOutput !== "PENDING") return;
+
+            const message =
+                document.getElementById("aesMessage").value;
+
+            const key =
+                document.getElementById("aesVisualKey").value;
+
+            try {
+
+                aesOutput = await processAESText(message, key, false);
+
+                document.getElementById("aesFinalResult").innerHTML = `
+                    <h3>Encrypted Message</h3>
+                    <p>${escapeAESHTML(aesOutput)}</p>
+                `;
+
+                document.getElementById("aesStatus").textContent =
+                    "AES visualization completed successfully.";
+
+            } catch (error) {
+
+                aesOutput = "";
+
+                document.getElementById("aesFinalResult").innerHTML = `
+                    <h3>Encryption Error</h3>
+                    <p>${escapeAESHTML(error.message || "Unable to encrypt message.")}</p>
+                `;
+
+            }
+
+        }
+
+
+        function escapeAESHTML(value) {
+
+            return String(value).replace(/[&<>"']/g, char => ({
+
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+
+            })[char]);
+
+        }
+
+
+        function nextAESStep() {
+
+            if (!aesStarted || currentAESStep >= aesStages.length - 1) return;
+
+            currentAESStep++;
+
+            renderAESStep();
+
+        }
+
+
+        function previousAESStep() {
+
+            if (!aesStarted || currentAESStep <= 0) return;
+
+            currentAESStep--;
+
+            renderAESStep();
+
+            // Hide the result when moving backward.
+            document.getElementById("aesFinalResult").innerHTML = `
+                <h3>Waiting for Completion</h3>
+                <p>The final encrypted message will appear after all visualization steps are completed.</p>
+            `;
+
+            aesOutput = "PENDING";
+
+        }
+
+
+        function playAES() {
+
+            if (!aesStarted || aesTimer) return;
+
+            if (currentAESStep >= aesStages.length - 1) {
+
+                currentAESStep = 0;
+
+                aesOutput = "PENDING";
+
+                document.getElementById("aesFinalResult").innerHTML = `
+                    <h3>Waiting for Completion</h3>
+                    <p>The final encrypted message will appear after all visualization steps are completed.</p>
+                `;
+
+                renderAESStep();
+
+            }
+
+
+            aesTimer = setInterval(() => {
+
+                if (currentAESStep >= aesStages.length - 1) {
+
+                    pauseAES();
+
+                    return;
+
+                }
+
+                currentAESStep++;
+
+                renderAESStep();
+
+                if (currentAESStep === aesStages.length - 1) {
+
+                    pauseAES();
+
+                }
+
+            }, 1300);
+
+        }
+
+
+        function pauseAES() {
+
+            if (aesTimer) {
+
+                clearInterval(aesTimer);
+
+                aesTimer = null;
+
+            }
+
+        }
+
+
+        function restartAES() {
+
+            pauseAES();
+
+            if (!aesStarted) return;
+
+            currentAESStep = 0;
+
+            aesOutput = "PENDING";
+
+            document.getElementById("aesFinalResult").innerHTML = `
+                <h3>Waiting for Completion</h3>
+                <p>The final encrypted message will appear after all visualization steps are completed.</p>
+            `;
+
+            renderAESStep();
+
+        }
+
+    </script>
+
+</body>
+</html>

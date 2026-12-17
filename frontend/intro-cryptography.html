@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRYPTEX | Introduction to Cryptography</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .lesson-container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .lesson-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .lesson-header h1 {
+            color: #E8F0F7;
+            margin: 15px 0;
+        }
+
+        .lesson-header h1 span {
+            color: #20C982;
+        }
+
+        .lesson-header p {
+            color: #91A4B8;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .lesson-label {
+            color: #20C982;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .lesson-section {
+            background: #111F32;
+            border: 1px solid #26384C;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 22px;
+        }
+
+        .lesson-section h2 {
+            color: #20C982;
+            margin-bottom: 18px;
+        }
+
+        .lesson-section p {
+            color: #C2D0DD;
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+
+        .lesson-section ul {
+            color: #C2D0DD;
+            line-height: 2;
+            padding-left: 25px;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .concept-card {
+            background: #14263B;
+            border: 1px solid #26384C;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .concept-card h3 {
+            color: #20C982;
+            margin-bottom: 10px;
+        }
+
+        .concept-card p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .encryption-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .flow-box {
+            background: #14263B;
+            border: 1px solid #20C982;
+            border-radius: 10px;
+            padding: 16px;
+            color: #E8F0F7;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .flow-arrow {
+            color: #20C982;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .example-box {
+            background: #0A1626;
+            border-left: 4px solid #20C982;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .example-box p {
+            margin: 8px 0;
+        }
+
+        .example-value {
+            color: #20C982;
+            font-weight: bold;
+        }
+
+        .quiz-question {
+            background: #14263B;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-question h3 {
+            color: #E8F0F7;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .quiz-option {
+            display: block;
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 9px 0;
+            color: #C2D0DD;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quiz-option:hover {
+            border-color: #20C982;
+        }
+
+        .quiz-option.correct-answer {
+            border-color: #20C982;
+            background: rgba(32, 201, 130, 0.12);
+            color: #20C982;
+        }
+
+        .quiz-option.wrong-answer {
+            border-color: #F87171;
+            background: rgba(248, 113, 113, 0.12);
+            color: #F87171;
+        }
+
+        .quiz-feedback {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .quiz-feedback.correct {
+            color: #20C982;
+        }
+
+        .quiz-feedback.wrong {
+            color: #F87171;
+        }
+
+        .quiz-option input {
+            margin-right: 10px;
+            accent-color: #20C982;
+        }
+
+        .quiz-button {
+            background: #20C982;
+            color: #0A1626;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .quiz-button:hover {
+            opacity: 0.9;
+        }
+
+        .quiz-result {
+            margin-top: 20px;
+            color: #E8F0F7;
+            line-height: 1.8;
+            font-weight: 600;
+        }
+
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .lesson-navigation a {
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .lesson-section {
+                padding: 20px;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="workspace.html">Workspace</a>
+        </nav>
+
+        <a href="learning.html" class="nav-button">
+            Learning Center
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <div class="lesson-container">
+
+            <!-- Lesson Header -->
+
+            <div class="lesson-header">
+
+                <span class="lesson-label">
+                    LEARNING CENTER / LESSON 01
+                </span>
+
+                <h1>
+                    Introduction to <span>Cryptography</span>
+                </h1>
+
+                <p>
+                    Discover the fundamentals of cryptography,
+                    understand how encryption works, and explore
+                    its importance in protecting digital information.
+                </p>
+
+            </div>
+
+
+            <!-- Section 1 -->
+
+            <section class="lesson-section">
+
+                <h2>01. What is Cryptography?</h2>
+
+                <p>
+                    Cryptography is the science of protecting information
+                    by transforming readable data into an unreadable form
+                    to prevent unauthorized access.
+                </p>
+
+                <p>
+                    It uses mathematical techniques and algorithms to
+                    secure communication between people and systems.
+                </p>
+
+                <div class="example-box">
+
+                    <p><strong>Simple Example:</strong></p>
+
+                    <p>Original Message:
+                        <span class="example-value">HELLO</span>
+                    </p>
+
+                    <p>Encrypted Message:
+                        <span class="example-value">KHOOR</span>
+                    </p>
+
+                    <p>
+                        The message is transformed using an encryption
+                        algorithm and a key.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Section 2 -->
+
+            <section class="lesson-section">
+
+                <h2>02. Why is Cryptography Important?</h2>
+
+                <p>
+                    Cryptography plays an essential role in modern
+                    digital security. It helps protect sensitive
+                    information from unauthorized users.
+                </p>
+
+                <div class="concept-grid">
+
+                    <div class="concept-card">
+
+                        <h3>Confidentiality</h3>
+
+                        <p>
+                            Ensures that information can only be accessed
+                            by authorized individuals.
+                        </p>
+
+                    </div>
+
+                    <div class="concept-card">
+
+                        <h3>Integrity</h3>
+
+                        <p>
+                            Helps detect unauthorized changes to
+                            information or data.
+                        </p>
+
+                    </div>
+
+                    <div class="concept-card">
+
+                        <h3>Authentication</h3>
+
+                        <p>
+                            Helps verify the identity of users
+                            and communication participants.
+                        </p>
+
+                    </div>
+
+                    <div class="concept-card">
+
+                        <h3>Non-Repudiation</h3>
+
+                        <p>
+                            Provides evidence that a specific action
+                            or digital transaction occurred.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Section 3 -->
+
+            <section class="lesson-section">
+
+                <h2>03. Encryption and Decryption</h2>
+
+                <p>
+                    Encryption converts readable information into
+                    ciphertext. Decryption converts ciphertext back
+                    into its original readable form.
+                </p>
+
+                <div class="encryption-flow">
+
+                    <div class="flow-box">
+                        Plaintext
+                    </div>
+
+                    <span class="flow-arrow">→</span>
+
+                    <div class="flow-box">
+                        Encryption
+                    </div>
+
+                    <span class="flow-arrow">→</span>
+
+                    <div class="flow-box">
+                        Ciphertext
+                    </div>
+
+                </div>
+
+                <div class="encryption-flow">
+
+                    <div class="flow-box">
+                        Ciphertext
+                    </div>
+
+                    <span class="flow-arrow">→</span>
+
+                    <div class="flow-box">
+                        Decryption
+                    </div>
+
+                    <span class="flow-arrow">→</span>
+
+                    <div class="flow-box">
+                        Plaintext
+                    </div>
+
+                </div>
+
+                <p>
+                    A cryptographic key is used by the algorithm
+                    to control the encryption and decryption process.
+                </p>
+
+            </section>
+
+
+            <!-- Section 4 -->
+
+            <section class="lesson-section">
+
+                <h2>04. Main Types of Cryptography</h2>
+
+                <div class="concept-grid">
+
+                    <div class="concept-card">
+
+                        <h3>Symmetric Encryption</h3>
+
+                        <p>
+                            Uses the same secret key for both
+                            encryption and decryption.
+                            Examples: DES and AES.
+                        </p>
+
+                    </div>
+
+                    <div class="concept-card">
+
+                        <h3>Asymmetric Encryption</h3>
+
+                        <p>
+                            Uses a public key and a private key
+                            for cryptographic operations.
+                            Example: RSA.
+                        </p>
+
+                    </div>
+
+                    <div class="concept-card">
+
+                        <h3>Hashing</h3>
+
+                        <p>
+                            Converts data into a fixed-length
+                            hash value. It is designed as a
+                            one-way operation, not encryption.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Section 5 -->
+
+            <section class="lesson-section">
+
+                <h2>05. Real-World Applications</h2>
+
+                <p>
+                    Cryptography is used in many technologies
+                    that we use every day.
+                </p>
+
+                <ul>
+                    <li>Secure websites and HTTPS connections.</li>
+                    <li>Online banking and financial transactions.</li>
+                    <li>Password storage and verification.</li>
+                    <li>Secure messaging applications.</li>
+                    <li>Digital signatures and document protection.</li>
+                    <li>Protecting sensitive files and personal data.</li>
+                </ul>
+
+            </section>
+
+
+            <!-- Knowledge Check -->
+
+            <section class="lesson-section">
+
+                <h2>06. Knowledge Check</h2>
+
+                <p>
+                    Test your understanding of this lesson.
+                    Choose the correct answer for each question.
+                </p>
+
+
+                <div class="quiz-question">
+
+                    <h3>Question 1: What is the main purpose of cryptography?</h3>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="a">
+                        Increasing computer speed
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="b">
+                        Protecting information
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="c">
+                        Creating websites
+                    </label>
+
+                </div>
+
+
+                <div class="quiz-question">
+
+                    <h3>Question 2: What is plaintext?</h3>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="a">
+                        Encrypted information
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="b">
+                        A secret key
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="c">
+                        Original readable information
+                    </label>
+
+                </div>
+
+
+                <div class="quiz-question">
+
+                    <h3>Question 3: Which type uses the same key for encryption and decryption?</h3>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="a">
+                        Symmetric Encryption
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="b">
+                        Asymmetric Encryption
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="c">
+                        Hashing
+                    </label>
+
+                </div>
+
+
+                <div class="quiz-question">
+
+                    <h3>Question 4: Which algorithm is an example of asymmetric encryption?</h3>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="a">
+                        AES
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="b">
+                        RSA
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="c">
+                        DES
+                    </label>
+
+                </div>
+
+
+                <div class="quiz-question">
+
+                    <h3>Question 5: Is hashing the same as encryption?</h3>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="a">
+                        Yes
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="b">
+                        No
+                    </label>
+
+                </div>
+
+
+                <button class="quiz-button" onclick="checkQuiz()">
+                    Submit Answers
+                </button>
+
+                <div class="quiz-result" id="quizResult"></div>
+
+            </section>
+
+
+            <!-- Lesson Navigation -->
+
+            <div class="lesson-navigation">
+
+                <a href="learning.html" class="secondary-button">
+                    ← Back to Learning Center
+                </a>
+
+                <a href="algorithms.html" class="primary-button">
+                    Explore Algorithms →
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <p>Understand. Encrypt. Secure.</p>
+
+        <span class="copyright">
+            © 2026 CRYPTEX. All Rights Reserved.
+        </span>
+
+    </footer>
+
+
+    <script>
+
+        function checkQuiz() {
+
+            const answers = {
+                q1: "b",
+                q2: "c",
+                q3: "a",
+                q4: "b",
+                q5: "b"
+            };
+
+            const questions = document.querySelectorAll(".quiz-question");
+
+            let score = 0;
+            let unanswered = 0;
+
+            // Remove previous feedback and colors
+
+            questions.forEach(question => {
+
+                question.querySelectorAll(".quiz-option").forEach(option => {
+                    option.classList.remove("correct-answer", "wrong-answer");
+                });
+
+                const oldFeedback = question.querySelector(".quiz-feedback");
+
+                if (oldFeedback) {
+                    oldFeedback.remove();
+                }
+
+            });
+
+            // Check all questions
+
+            for (let questionName in answers) {
+
+                const selected = document.querySelector(
+                    'input[name="' + questionName + '"]:checked'
+                );
+
+                if (!selected) {
+                    unanswered++;
+                }
+
+            }
+
+            const result = document.getElementById("quizResult");
+
+            if (unanswered > 0) {
+
+                result.textContent =
+                    "Please answer all questions before submitting.";
+
+                result.style.color = "#FF9F43";
+
+                return;
+            }
+
+            // Evaluate answers and show feedback
+
+            questions.forEach((question, index) => {
+
+                const questionName = "q" + (index + 1);
+                const correctAnswer = answers[questionName];
+
+                const selected = question.querySelector(
+                    'input[name="' + questionName + '"]:checked'
+                );
+
+                const correctInput = question.querySelector(
+                    'input[name="' + questionName + '"][value="' + correctAnswer + '"]'
+                );
+
+                const correctLabel = correctInput.closest(".quiz-option");
+
+                // Highlight correct answer
+
+                correctLabel.classList.add("correct-answer");
+
+                const feedback = document.createElement("div");
+
+                feedback.classList.add("quiz-feedback");
+
+                if (selected.value === correctAnswer) {
+
+                    score++;
+
+                    feedback.classList.add("correct");
+
+                    feedback.textContent = "Correct! Well done.";
+
+                } else {
+
+                    selected.closest(".quiz-option").classList.add("wrong-answer");
+
+                    feedback.classList.add("wrong");
+
+                    feedback.textContent =
+                        "Incorrect. Correct answer: " +
+                        correctLabel.textContent.trim();
+
+                }
+
+                question.appendChild(feedback);
+
+            });
+
+            // Show final score
+
+            result.textContent = "Your Score: " + score + " / 5";
+
+            result.style.color =
+                score >= 3 ? "#20C982" : "#FF9F43";
+
+            if (score === 5) {
+
+                result.textContent += " - Excellent work!";
+
+            } else if (score >= 3) {
+
+                result.textContent += " - Good job! Keep learning.";
+
+            } else {
+
+                result.textContent += " - Review the lesson and try again.";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

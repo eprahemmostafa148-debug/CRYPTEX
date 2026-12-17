@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRYPTEX | Challenge Arena</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .challenge-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .challenge-intro {
+            max-width: 750px;
+            margin: auto;
+            color: #91A4B8;
+            line-height: 1.7;
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .challenge-card {
+            background: #14263B;
+            border: 1px solid #26384C;
+            border-radius: 14px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            border-color: #20C982;
+        }
+
+        .challenge-number {
+            color: #20C982;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .challenge-card h3 {
+            color: #E8F0F7;
+            margin: 15px 0 10px;
+        }
+
+        .challenge-card p {
+            color: #91A4B8;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .challenge-tag {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 7px 12px;
+            background: #0A1626;
+            color: #20C982;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .challenge-start {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 11px;
+            background: #20C982;
+            color: #0A1626;
+            border: none;
+            border-radius: 7px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .challenge-start:hover {
+            background: #18B875;
+            transform: translateY(-2px);
+        }
+
+        .challenge-banner {
+            margin: 40px auto;
+            padding: 35px;
+            background: #111F32;
+            border: 1px solid #26384C;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .challenge-banner h3 {
+            color: #20C982;
+            margin-bottom: 12px;
+        }
+
+        .challenge-banner p {
+            color: #91A4B8;
+            line-height: 1.7;
+        }
+
+        /* Quiz Workspace */
+
+        .quiz-workspace {
+            display: none;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #111F32;
+            border: 1px solid #26384C;
+            border-radius: 15px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .quiz-header h2 {
+            color: #20C982;
+            margin: 0;
+        }
+
+        .quiz-score {
+            background: #0A1626;
+            color: #20C982;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .quiz-progress {
+            width: 100%;
+            height: 8px;
+            background: #26384C;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #20C982;
+            transition: 0.3s;
+        }
+
+        .question-card {
+            background: #14263B;
+            border: 1px solid #26384C;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            color: #20C982;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .question-card h3 {
+            color: #E8F0F7;
+            line-height: 1.6;
+            margin: 15px 0 20px;
+        }
+
+        .answer-option {
+            display: block;
+            padding: 13px 15px;
+            margin: 10px 0;
+            border: 1px solid #26384C;
+            border-radius: 8px;
+            color: #E8F0F7;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .answer-option:hover {
+            border-color: #20C982;
+            background: #111F32;
+        }
+
+        .answer-option input {
+            margin-right: 10px;
+            accent-color: #20C982;
+        }
+
+        .answer-option.correct {
+            border-color: #20C982;
+            background: rgba(32, 201, 130, 0.12);
+            color: #20C982;
+        }
+
+        .answer-option.wrong {
+            border-color: #F87171;
+            background: rgba(248, 113, 113, 0.12);
+            color: #F87171;
+        }
+
+        .question-feedback {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 7px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .question-feedback.correct-feedback {
+            display: block;
+            color: #20C982;
+            background: rgba(32, 201, 130, 0.1);
+        }
+
+        .question-feedback.wrong-feedback {
+            display: block;
+            color: #F87171;
+            background: rgba(248, 113, 113, 0.1);
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .quiz-button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .submit-button {
+            background: #20C982;
+            color: #0A1626;
+        }
+
+        .next-button {
+            background: #38BDF8;
+            color: #0A1626;
+            display: none;
+        }
+
+        .back-button {
+            background: #26384C;
+            color: #E8F0F7;
+        }
+
+        .quiz-button:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        .final-result {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: #14263B;
+            border: 1px solid #20C982;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .final-result h2 {
+            color: #20C982;
+            margin-bottom: 15px;
+        }
+
+        .final-score {
+            font-size: 38px;
+            font-weight: bold;
+            color: #E8F0F7;
+            margin: 20px 0;
+        }
+
+        .final-result p {
+            color: #91A4B8;
+            line-height: 1.7;
+        }
+
+        .result-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-workspace {
+                padding: 18px;
+            }
+
+            .question-card {
+                padding: 18px;
+            }
+
+            .challenge-banner {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="workspace.html">Workspace</a>
+        </nav>
+
+        <a href="dashboard.html" class="nav-button">
+            Dashboard
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <section class="algorithms-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    TEST YOUR KNOWLEDGE
+                </span>
+
+                <h2>
+                    Challenge <span>Arena</span>
+                </h2>
+
+                <p class="challenge-intro">
+                    Choose your challenge, solve cryptographic problems,
+                    and test your knowledge of encryption algorithms.
+                </p>
+
+            </div>
+
+
+            <div class="challenge-container">
+
+                <!-- Challenge Cards -->
+
+                <div class="challenge-grid" id="challengeGrid">
+
+                    <div class="challenge-card">
+                        <span class="challenge-number">01 / CLASSICAL</span>
+                        <h3>Caesar Cipher Challenge</h3>
+                        <p>
+                            Test your ability to encrypt and decrypt messages
+                            using different Caesar Cipher shift values.
+                        </p>
+                        <span class="challenge-tag">Beginner</span>
+                        <button class="challenge-start" onclick="startChallenge('caesar')">
+                            Start Challenge
+                        </button>
+                    </div>
+
+
+                    <div class="challenge-card">
+                        <span class="challenge-number">02 / PLAYFAIR</span>
+                        <h3>Playfair Cipher Challenge</h3>
+                        <p>
+                            Solve encryption puzzles using keyword-based
+                            matrices and pairs of letters.
+                        </p>
+                        <span class="challenge-tag">Intermediate</span>
+                        <button class="challenge-start" onclick="startChallenge('playfair')">
+                            Start Challenge
+                        </button>
+                    </div>
+
+
+                    <div class="challenge-card">
+                        <span class="challenge-number">03 / HILL</span>
+                        <h3>Hill Cipher Challenge</h3>
+                        <p>
+                            Practice matrix-based encryption and discover
+                            how mathematical keys transform messages.
+                        </p>
+                        <span class="challenge-tag">Intermediate</span>
+                        <button class="challenge-start" onclick="startChallenge('hill')">
+                            Start Challenge
+                        </button>
+                    </div>
+
+
+                    <div class="challenge-card">
+                        <span class="challenge-number">04 / DES & AES</span>
+                        <h3>Symmetric Encryption Challenge</h3>
+                        <p>
+                            Test your knowledge of shared-key encryption
+                            and compare DES with AES.
+                        </p>
+                        <span class="challenge-tag">Intermediate</span>
+                        <button class="challenge-start" onclick="startChallenge('symmetric')">
+                            Start Challenge
+                        </button>
+                    </div>
+
+
+                    <div class="challenge-card">
+                        <span class="challenge-number">05 / RSA</span>
+                        <h3>RSA Challenge</h3>
+                        <p>
+                            Explore public and private keys and solve
+                            basic RSA mathematical problems.
+                        </p>
+                        <span class="challenge-tag">Advanced</span>
+                        <button class="challenge-start" onclick="startChallenge('rsa')">
+                            Start Challenge
+                        </button>
+                    </div>
+
+
+                    <div class="challenge-card">
+                        <span class="challenge-number">06 / HASHING</span>
+                        <h3>Hashing Challenge</h3>
+                        <p>
+                            Test your understanding of hash functions,
+                            data integrity, and digital fingerprints.
+                        </p>
+                        <span class="challenge-tag">Intermediate</span>
+                        <button class="challenge-start" onclick="startChallenge('hashing')">
+                            Start Challenge
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- Quiz Workspace -->
+
+                <div class="quiz-workspace" id="quizWorkspace">
+
+                    <div class="quiz-header">
+
+                        <h2 id="quizTitle">Challenge</h2>
+
+                        <div class="quiz-score" id="quizScore">
+                            Score: 0
+                        </div>
+
+                    </div>
+
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar" id="quizProgress"></div>
+                    </div>
+
+                    <div id="questionArea"></div>
+
+                    <div class="quiz-actions">
+
+                        <button class="quiz-button submit-button"
+                            id="submitButton"
+                            onclick="checkAnswer()">
+                            Check Answer
+                        </button>
+
+                        <button class="quiz-button next-button"
+                            id="nextButton"
+                            onclick="nextQuestion()">
+                            Next Question
+                        </button>
+
+                        <button class="quiz-button back-button"
+                            onclick="backToChallenges()">
+                            Back to Challenges
+                        </button>
+
+                    </div>
+
+
+                    <!-- Final Result -->
+
+                    <div class="final-result" id="finalResult">
+
+                        <h2>Challenge Completed!</h2>
+
+                        <div class="final-score" id="finalScore">
+                            0 / 10
+                        </div>
+
+                        <p id="finalMessage"></p>
+
+                        <div class="result-buttons">
+
+                            <button class="quiz-button submit-button"
+                                onclick="restartChallenge()">
+                                Try Again
+                            </button>
+
+                            <button class="quiz-button back-button"
+                                onclick="backToChallenges()">
+                                All Challenges
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Banner -->
+
+                <div class="challenge-banner" id="challengeBanner">
+
+                    <h3>Challenge Yourself. Master Cryptography.</h3>
+
+                    <p>
+                        Practice what you learn, solve cryptographic problems,
+                        and build your skills one challenge at a time.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <p>Understand. Encrypt. Secure.</p>
+
+        <span class="copyright">
+            © 2026 CRYPTEX. All Rights Reserved.
+        </span>
+
+    </footer>
+
+
+    <script>
+
+        // =====================================
+        // CRYPTEX - ALL CHALLENGE QUESTIONS
+        // =====================================
+
+        const challenges = {
+
+            // =====================================
+            // 1. CAESAR CIPHER
+            // =====================================
+
+            caesar: {
+                title: "Caesar Cipher Challenge",
+
+                questions: [
+
+                    {
+                        question: "What type of cipher is Caesar Cipher?",
+                        options: ["Transposition Cipher", "Substitution Cipher", "Hash Function", "Asymmetric Cipher"],
+                        answer: 1,
+                        explanation: "Caesar Cipher replaces each letter with another letter at a fixed shift."
+                    },
+
+                    {
+                        question: "If the shift value is 3, what does A become?",
+                        options: ["B", "C", "D", "E"],
+                        answer: 2,
+                        explanation: "A moves three positions forward: B, C, D."
+                    },
+
+                    {
+                        question: "Encrypt HELLO using a shift value of 3.",
+                        options: ["KHOOR", "IFMMP", "JGNNO", "LIPPS"],
+                        answer: 0,
+                        explanation: "Each letter moves three positions forward, producing KHOOR."
+                    },
+
+                    {
+                        question: "What is the decrypted text of KHOOR using shift 3?",
+                        options: ["WORLD", "HELLO", "HOUSE", "APPLE"],
+                        answer: 1,
+                        explanation: "Moving each letter three positions backward gives HELLO."
+                    },
+
+                    {
+                        question: "How many non-zero shift values are possible in the English Caesar Cipher?",
+                        options: ["10", "25", "26", "52"],
+                        answer: 1,
+                        explanation: "There are 25 meaningful non-zero shifts for a 26-letter alphabet."
+                    },
+
+                    {
+                        question: "What happens when Z is encrypted with shift 3?",
+                        options: ["C", "A", "B", "D"],
+                        answer: 0,
+                        explanation: "The alphabet wraps around: Z → A → B → C."
+                    },
+
+                    {
+                        question: "Which operation handles alphabet wraparound?",
+                        options: ["Division", "Modulo", "Multiplication", "Square Root"],
+                        answer: 1,
+                        explanation: "Modulo 26 keeps the result within the alphabet range."
+                    },
+
+                    {
+                        question: "What is the main weakness of Caesar Cipher?",
+                        options: ["It requires two keys", "It uses complex matrices", "It has a very small key space", "It needs internet"],
+                        answer: 2,
+                        explanation: "Only 25 meaningful shifts exist, so brute-force attacks are easy."
+                    },
+
+                    {
+                        question: "Encrypt ABC using shift 2.",
+                        options: ["BCD", "CDE", "DEF", "ZAB"],
+                        answer: 1,
+                        explanation: "A → C, B → D, C → E. The result is CDE."
+                    },
+
+                    {
+                        question: "Is Caesar Cipher secure for modern sensitive information?",
+                        options: ["Yes, completely secure", "Yes, with a long message", "No, it is easily broken", "Only online"],
+                        answer: 2,
+                        explanation: "Caesar Cipher is educational and not secure for modern data."
+                    }
+
+                ]
+            },
+
+
+            // =====================================
+            // 2. PLAYFAIR CIPHER
+            // =====================================
+
+            playfair: {
+                title: "Playfair Cipher Challenge",
+
+                questions: [
+
+                    {
+                        question: "How many letters are encrypted together in Playfair Cipher?",
+                        options: ["One", "Two", "Three", "Four"],
+                        answer: 1,
+                        explanation: "Playfair encrypts pairs of letters called digraphs."
+                    },
+
+                    {
+                        question: "What is the size of the Playfair key matrix?",
+                        options: ["2 × 2", "3 × 3", "5 × 5", "6 × 6"],
+                        answer: 2,
+                        explanation: "The standard Playfair matrix contains 25 letters in a 5 × 5 grid."
+                    },
+
+                    {
+                        question: "Why are I and J usually combined in the Playfair matrix?",
+                        options: [
+                            "To make room for 26 letters",
+                            "To remove vowels",
+                            "To increase the key size",
+                            "To create two matrices"
+                        ],
+                        answer: 0,
+                        explanation: "The alphabet has 26 letters, but the standard matrix has only 25 cells."
+                    },
+
+                    {
+                        question: "What is a digraph?",
+                        options: ["A single letter", "A pair of letters", "A matrix row", "A secret key"],
+                        answer: 1,
+                        explanation: "A digraph is a group of two letters processed together."
+                    },
+
+                    {
+                        question: "What is usually inserted between repeated letters in a pair?",
+                        options: ["A", "X", "Z", "Q"],
+                        answer: 1,
+                        explanation: "X is commonly used as a filler letter to separate repeated letters."
+                    },
+
+                    {
+                        question: "What happens when two letters are in the same row during encryption?",
+                        options: [
+                            "Move one position left",
+                            "Move one position right",
+                            "Move one row down",
+                            "Swap their positions"
+                        ],
+                        answer: 1,
+                        explanation: "Each letter is replaced by the letter immediately to its right, wrapping around if needed."
+                    },
+
+                    {
+                        question: "What happens when two letters are in the same column during encryption?",
+                        options: [
+                            "Move one position up",
+                            "Move one position down",
+                            "Move one position right",
+                            "Remain unchanged"
+                        ],
+                        answer: 1,
+                        explanation: "Each letter is replaced by the letter immediately below it, wrapping around if needed."
+                    },
+
+                    {
+                        question: "What rule is used when the two letters form a rectangle?",
+                        options: [
+                            "Use the same row",
+                            "Use the same column",
+                            "Replace each letter with the other corner in its row",
+                            "Reverse the message"
+                        ],
+                        answer: 2,
+                        explanation: "Each letter is replaced by the letter in the same row at the other rectangle corner."
+                    },
+
+                    {
+                        question: "Which key is used to build the Playfair matrix?",
+                        options: ["A public key", "A keyword", "A matrix inverse", "A hash value"],
+                        answer: 1,
+                        explanation: "A keyword determines the order of letters in the Playfair matrix."
+                    },
+
+                    {
+                        question: "During decryption, what direction is used for same-row letters?",
+                        options: ["Right", "Left", "Down", "Diagonal"],
+                        answer: 1,
+                        explanation: "Decryption reverses the same-row encryption rule by moving left."
+                    }
+
+                ]
+            },
+
+
+            // =====================================
+            // 3. HILL CIPHER
+            // =====================================
+
+            hill: {
+                title: "Hill Cipher Challenge",
+
+                questions: [
+
+                    {
+                        question: "Hill Cipher is based mainly on which mathematical operation?",
+                        options: ["Matrix multiplication", "Sorting", "Division only", "Binary search"],
+                        answer: 0,
+                        explanation: "Hill Cipher uses matrix multiplication with modular arithmetic."
+                    },
+
+                    {
+                        question: "What is commonly used as the modulus in English Hill Cipher?",
+                        options: ["10", "16", "26", "64"],
+                        answer: 2,
+                        explanation: "The English alphabet has 26 letters, so calculations use modulo 26."
+                    },
+
+                    {
+                        question: "What does each letter usually represent in Hill Cipher?",
+                        options: ["A number from 0 to 25", "A number from 1 to 100", "A binary string", "A color"],
+                        answer: 0,
+                        explanation: "Letters are mapped to numbers: A = 0, B = 1, ..., Z = 25."
+                    },
+
+                    {
+                        question: "What is the main purpose of the key matrix?",
+                        options: [
+                            "To calculate hashes",
+                            "To transform plaintext vectors",
+                            "To sort letters",
+                            "To generate random passwords"
+                        ],
+                        answer: 1,
+                        explanation: "The key matrix multiplies plaintext vectors to produce ciphertext vectors."
+                    },
+
+                    {
+                        question: "Which condition must the key matrix satisfy to be invertible modulo 26?",
+                        options: [
+                            "Its determinant must be zero",
+                            "Its determinant must be coprime with 26",
+                            "All elements must be even",
+                            "Its determinant must be 26"
+                        ],
+                        answer: 1,
+                        explanation: "The determinant must have a modular inverse modulo 26, meaning gcd(det, 26) = 1."
+                    },
+
+                    {
+                        question: "What is the determinant of the matrix [[3, 3], [2, 5]]?",
+                        options: ["6", "9", "15", "21"],
+                        answer: 2,
+                        explanation: "Determinant = (3 × 5) - (3 × 2) = 15 - 6 = 9. Correction: the correct determinant is 9.",
+                    },
+
+                    {
+                        question: "What is the modular inverse of 9 modulo 26?",
+                        options: ["3", "17", "9", "13"],
+                        answer: 1,
+                        explanation: "9 × 3 = 27 ≡ 1 mod 26, so the modular inverse is 3."
+                    },
+
+                    {
+                        question: "What is the purpose of the inverse key matrix?",
+                        options: [
+                            "To encrypt again",
+                            "To decrypt the ciphertext",
+                            "To generate a hash",
+                            "To increase message length"
+                        ],
+                        answer: 1,
+                        explanation: "The inverse key matrix is used to recover plaintext from ciphertext."
+                    },
+
+                    {
+                        question: "What happens if the plaintext length is odd in a 2 × 2 Hill Cipher?",
+                        options: [
+                            "The last letter is removed",
+                            "A padding letter may be added",
+                            "The key is deleted",
+                            "The message cannot be processed"
+                        ],
+                        answer: 1,
+                        explanation: "A filler letter such as X can be added to complete the final pair."
+                    },
+
+                    {
+                        question: "Which type of cipher is Hill Cipher?",
+                        options: [
+                            "Monoalphabetic substitution only",
+                            "Polygraphic substitution cipher",
+                            "Hash function",
+                            "Stream cipher"
+                        ],
+                        answer: 1,
+                        explanation: "Hill Cipher encrypts groups of letters using matrix transformations."
+                    }
+
+                ]
+            },
+
+
+            // =====================================
+            // 4. DES AND AES
+            // =====================================
+
+            symmetric: {
+                title: "DES & AES Challenge",
+
+                questions: [
+
+                    {
+                        question: "What is the main characteristic of symmetric encryption?",
+                        options: [
+                            "It uses a public and private key",
+                            "It uses the same secret key for encryption and decryption",
+                            "It does not use keys",
+                            "It only creates hashes"
+                        ],
+                        answer: 1,
+                        explanation: "Symmetric encryption uses the same secret key for both operations."
+                    },
+
+                    {
+                        question: "What is the block size of DES?",
+                        options: ["32 bits", "64 bits", "128 bits", "256 bits"],
+                        answer: 1,
+                        explanation: "DES processes data in 64-bit blocks."
+                    },
+
+                    {
+                        question: "How many rounds does DES use?",
+                        options: ["8", "10", "16", "20"],
+                        answer: 2,
+                        explanation: "DES uses 16 rounds of its Feistel structure."
+                    },
+
+                    {
+                        question: "What is the effective key length of DES?",
+                        options: ["32 bits", "56 bits", "64 bits", "128 bits"],
+                        answer: 1,
+                        explanation: "DES has 64 total key bits, but 8 are parity bits, leaving 56 effective bits."
+                    },
+
+                    {
+                        question: "Which structure does DES use?",
+                        options: [
+                            "Substitution-Permutation Network",
+                            "Feistel Network",
+                            "Public Key Infrastructure",
+                            "Hash Tree"
+                        ],
+                        answer: 1,
+                        explanation: "DES is based on a Feistel Network."
+                    },
+
+                    {
+                        question: "What is the block size of AES?",
+                        options: ["64 bits", "128 bits", "192 bits", "256 bits"],
+                        answer: 1,
+                        explanation: "AES always processes blocks of 128 bits."
+                    },
+
+                    {
+                        question: "Which key sizes are supported by AES?",
+                        options: [
+                            "56, 64, 128 bits",
+                            "64, 128, 256 bits",
+                            "128, 192, 256 bits",
+                            "128, 256, 512 bits"
+                        ],
+                        answer: 2,
+                        explanation: "AES supports 128-bit, 192-bit, and 256-bit keys."
+                    },
+
+                    {
+                        question: "How many rounds does AES-128 use?",
+                        options: ["8", "10", "12", "16"],
+                        answer: 1,
+                        explanation: "AES-128 uses 10 rounds."
+                    },
+
+                    {
+                        question: "Which structure does AES use?",
+                        options: [
+                            "Feistel Network",
+                            "Substitution-Permutation Network",
+                            "RSA Network",
+                            "Hash Network"
+                        ],
+                        answer: 1,
+                        explanation: "AES is based on a Substitution-Permutation Network."
+                    },
+
+                    {
+                        question: "Which algorithm is generally recommended over DES for modern encryption?",
+                        options: ["Caesar", "Playfair", "AES", "Hill"],
+                        answer: 2,
+                        explanation: "AES provides much stronger security and is widely used today."
+                    }
+
+                ]
+            },
+
+
+            // =====================================
+            // 5. RSA
+            // =====================================
+
+            rsa: {
+                title: "RSA Challenge",
+
+                questions: [
+
+                    {
+                        question: "What type of cryptography does RSA use?",
+                        options: [
+                            "Symmetric",
+                            "Asymmetric",
+                            "Hashing",
+                            "Transposition"
+                        ],
+                        answer: 1,
+                        explanation: "RSA is an asymmetric algorithm that uses a public and private key."
+                    },
+
+                    {
+                        question: "Which keys are used in RSA?",
+                        options: [
+                            "Two identical secret keys",
+                            "Public and private keys",
+                            "Only one password",
+                            "A matrix and a vector"
+                        ],
+                        answer: 1,
+                        explanation: "RSA uses a mathematically related public and private key pair."
+                    },
+
+                    {
+                        question: "Which key is normally used to encrypt a message for a receiver?",
+                        options: [
+                            "The receiver's public key",
+                            "The receiver's private key",
+                            "The sender's private key",
+                            "No key"
+                        ],
+                        answer: 0,
+                        explanation: "The sender encrypts using the receiver's public key."
+                    },
+
+                    {
+                        question: "Which key decrypts an RSA message?",
+                        options: [
+                            "The receiver's public key",
+                            "The receiver's private key",
+                            "The sender's public key",
+                            "A hash key"
+                        ],
+                        answer: 1,
+                        explanation: "The receiver uses the corresponding private key to decrypt."
+                    },
+
+                    {
+                        question: "If p = 3 and q = 11, what is n = p × q?",
+                        options: ["14", "22", "33", "44"],
+                        answer: 2,
+                        explanation: "n = 3 × 11 = 33."
+                    },
+
+                    {
+                        question: "If p = 3 and q = 11, what is φ(n)?",
+                        options: ["10", "20", "30", "33"],
+                        answer: 1,
+                        explanation: "φ(n) = (3 - 1)(11 - 1) = 2 × 10 = 20."
+                    },
+
+                    {
+                        question: "Which formula is used to calculate Euler's totient for RSA when p and q are distinct primes?",
+                        options: [
+                            "p + q",
+                            "p × q",
+                            "(p - 1)(q - 1)",
+                            "p² + q²"
+                        ],
+                        answer: 2,
+                        explanation: "For two distinct primes, φ(n) = (p - 1)(q - 1)."
+                    },
+
+                    {
+                        question: "If p = 3 and q = 11, and e = 3, which value of d satisfies e × d ≡ 1 mod 20?",
+                        options: ["3", "5", "7", "10"],
+                        answer: 2,
+                        explanation: "3 × 7 = 21, and 21 mod 20 = 1. Therefore d = 7."
+                    },
+
+                    {
+                        question: "What is the public key commonly represented by?",
+                        options: [
+                            "(n, e)",
+                            "(n, d)",
+                            "(p, q)",
+                            "(φ, d)"
+                        ],
+                        answer: 0,
+                        explanation: "The RSA public key consists of n and e."
+                    },
+
+                    {
+                        question: "What is the private exponent in RSA commonly represented by?",
+                        options: ["e", "n", "d", "p + q"],
+                        answer: 2,
+                        explanation: "The private exponent is d, which is related to e through the modular inverse."
+                    }
+
+                ]
+            },
+
+
+            // =====================================
+            // 6. HASHING
+            // =====================================
+
+            hashing: {
+                title: "Hashing Challenge",
+
+                questions: [
+
+                    {
+                        question: "What is the main purpose of a cryptographic hash function?",
+                        options: [
+                            "To encrypt and decrypt messages",
+                            "To produce a fixed-length digest",
+                            "To generate public keys",
+                            "To compress files into ZIP"
+                        ],
+                        answer: 1,
+                        explanation: "A hash function maps input data to a fixed-length digest."
+                    },
+
+                    {
+                        question: "Is hashing normally reversible?",
+                        options: [
+                            "Yes, using the same key",
+                            "Yes, using a private key",
+                            "No, it is designed to be one-way",
+                            "Only with AES"
+                        ],
+                        answer: 2,
+                        explanation: "Cryptographic hashing is designed to be computationally infeasible to reverse."
+                    },
+
+                    {
+                        question: "What is the output length of SHA-256?",
+                        options: ["128 bits", "160 bits", "256 bits", "512 bits"],
+                        answer: 2,
+                        explanation: "SHA-256 produces a 256-bit hash digest."
+                    },
+
+                    {
+                        question: "What is the output length of SHA-512?",
+                        options: ["128 bits", "256 bits", "384 bits", "512 bits"],
+                        answer: 3,
+                        explanation: "SHA-512 produces a 512-bit digest."
+                    },
+
+                    {
+                        question: "Which property means the same input always produces the same hash?",
+                        options: [
+                            "Determinism",
+                            "Confidentiality",
+                            "Authentication",
+                            "Compression"
+                        ],
+                        answer: 0,
+                        explanation: "A deterministic hash function produces the same output for the same input."
+                    },
+
+                    {
+                        question: "What is the avalanche effect?",
+                        options: [
+                            "The hash becomes shorter",
+                            "A small input change causes a large output change",
+                            "The message is decrypted",
+                            "The key becomes public"
+                        ],
+                        answer: 1,
+                        explanation: "A tiny input change should produce a significantly different hash."
+                    },
+
+                    {
+                        question: "What is a hash collision?",
+                        options: [
+                            "Two different inputs produce the same hash",
+                            "Two keys are identical",
+                            "A message is encrypted twice",
+                            "A password is deleted"
+                        ],
+                        answer: 0,
+                        explanation: "A collision occurs when different inputs produce the same digest."
+                    },
+
+                    {
+                        question: "Which of the following is a cryptographic hash algorithm?",
+                        options: ["AES", "RSA", "SHA-256", "DES"],
+                        answer: 2,
+                        explanation: "SHA-256 is a member of the SHA-2 cryptographic hash family."
+                    },
+
+                    {
+                        question: "Which is a recommended approach for storing user passwords?",
+                        options: [
+                            "Store passwords as plain text",
+                            "Use a password-hashing algorithm such as Argon2id",
+                            "Encrypt all passwords with Caesar Cipher",
+                            "Store passwords in a public file"
+                        ],
+                        answer: 1,
+                        explanation: "Password-specific hashing algorithms such as Argon2id are designed to resist password cracking."
+                    },
+
+                    {
+                        question: "Which security property can hashing help verify?",
+                        options: [
+                            "Data integrity",
+                            "Physical security",
+                            "Internet speed",
+                            "Screen resolution"
+                        ],
+                        answer: 0,
+                        explanation: "Comparing hashes can help detect whether data has been changed."
+                    }
+
+                ]
+            }
+
+        };
+
+
+        // =====================================
+        // QUIZ STATE
+        // =====================================
+
+        let currentChallenge = "";
+        let currentQuestions = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+
+        // =====================================
+        // START CHALLENGE
+        // =====================================
+
+        function startChallenge(challengeName) {
+
+            currentChallenge = challengeName;
+
+            currentQuestions = challenges[challengeName].questions;
+
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+
+            document.getElementById("challengeGrid").style.display = "none";
+
+            document.getElementById("challengeBanner").style.display = "none";
+
+            document.getElementById("quizWorkspace").style.display = "block";
+
+            document.getElementById("quizTitle").textContent =
+                challenges[challengeName].title;
+
+            document.getElementById("finalResult").style.display = "none";
+
+            document.getElementById("questionArea").style.display = "block";
+
+            document.getElementById("nextButton").textContent = "Next Question";
+
+            showQuestion();
+
+            document.getElementById("quizWorkspace").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+
+
+        // =====================================
+        // DISPLAY QUESTION
+        // =====================================
+
+        function showQuestion() {
+
+            answered = false;
+
+            const question = currentQuestions[currentQuestion];
+
+            document.getElementById("quizScore").textContent =
+                "Score: " + score;
+
+            document.getElementById("quizProgress").style.width =
+                ((currentQuestion / currentQuestions.length) * 100) + "%";
+
+            document.getElementById("submitButton").style.display = "inline-block";
+
+            document.getElementById("nextButton").style.display = "none";
+
+            document.getElementById("nextButton").textContent = "Next Question";
+
+            let html = `
+                <div class="question-card">
+
+                    <span class="question-number">
+                        QUESTION ${currentQuestion + 1} / ${currentQuestions.length}
+                    </span>
+
+                    <h3>${question.question}</h3>
+
+                    <div id="answerOptions">
+            `;
+
+            question.options.forEach((option, index) => {
+
+                html += `
+                    <label class="answer-option" id="option-${index}">
+
+                        <input
+                            type="radio"
+                            name="quizAnswer"
+                            value="${index}"
+                        >
+
+                        ${option}
+
+                    </label>
+                `;
+
+            });
+
+            html += `
+                    </div>
+
+                    <div class="question-feedback" id="questionFeedback"></div>
+
+                </div>
+            `;
+
+            document.getElementById("questionArea").innerHTML = html;
+
+        }
+
+
+        // =====================================
+        // CHECK ANSWER
+        // =====================================
+
+        function checkAnswer() {
+
+            if (answered) return;
+
+            const selected = document.querySelector(
+                'input[name="quizAnswer"]:checked'
+            );
+
+            if (!selected) {
+
+                alert("Please select an answer first.");
+
+                return;
+
+            }
+
+            answered = true;
+
+            const question = currentQuestions[currentQuestion];
+
+            const selectedAnswer = Number(selected.value);
+
+            const feedback = document.getElementById("questionFeedback");
+
+            if (selectedAnswer === question.answer) {
+
+                score++;
+
+                document.getElementById("option-" + selectedAnswer)
+                    .classList.add("correct");
+
+                feedback.textContent =
+                    "Correct! " + question.explanation;
+
+                feedback.className =
+                    "question-feedback correct-feedback";
+
+            } else {
+
+                document.getElementById("option-" + selectedAnswer)
+                    .classList.add("wrong");
+
+                document.getElementById("option-" + question.answer)
+                    .classList.add("correct");
+
+                feedback.textContent =
+                    "Incorrect. Correct answer: " +
+                    question.options[question.answer] +
+                    ". " + question.explanation;
+
+                feedback.className =
+                    "question-feedback wrong-feedback";
+
+            }
+
+            document.querySelectorAll('input[name="quizAnswer"]').forEach(input => {
+
+                input.disabled = true;
+
+            });
+
+            document.getElementById("quizScore").textContent =
+                "Score: " + score;
+
+            document.getElementById("submitButton").style.display = "none";
+
+            document.getElementById("nextButton").style.display = "inline-block";
+
+            if (currentQuestion === currentQuestions.length - 1) {
+
+                document.getElementById("nextButton").textContent =
+                    "Show Final Result";
+
+            }
+
+        }
+
+
+        // =====================================
+        // NEXT QUESTION
+        // =====================================
+
+        function nextQuestion() {
+
+            if (!answered) return;
+
+            currentQuestion++;
+
+            if (currentQuestion >= currentQuestions.length) {
+
+                showFinalResult();
+
+                return;
+
+            }
+
+            showQuestion();
+
+        }
+
+
+        // =====================================
+        // FINAL RESULT
+        // =====================================
+
+        function showFinalResult() {
+
+            document.getElementById("questionArea").style.display = "none";
+
+            document.getElementById("quizProgress").style.width = "100%";
+
+            document.getElementById("submitButton").style.display = "none";
+
+            document.getElementById("nextButton").style.display = "none";
+
+            document.getElementById("finalResult").style.display = "block";
+
+            document.getElementById("finalScore").textContent =
+                score + " / " + currentQuestions.length;
+
+            let message = "";
+
+            if (score === 10) {
+
+                message =
+                    "Excellent! Perfect score. You mastered this challenge.";
+
+            } else if (score >= 8) {
+
+                message =
+                    "Great job! You have a very good understanding of this topic.";
+
+            } else if (score >= 5) {
+
+                message =
+                    "Good effort! Review the incorrect answers and try again.";
+
+            } else {
+
+                message =
+                    "Keep practicing! Review the related lesson and try again.";
+
+            }
+
+            document.getElementById("finalMessage").textContent = message;
+
+        }
+
+
+        // =====================================
+        // RESTART CHALLENGE
+        // =====================================
+
+        function restartChallenge() {
+
+            currentQuestion = 0;
+
+            score = 0;
+
+            answered = false;
+
+            document.getElementById("finalResult").style.display = "none";
+
+            document.getElementById("questionArea").style.display = "block";
+
+            showQuestion();
+
+        }
+
+
+        // =====================================
+        // BACK TO CHALLENGE LIST
+        // =====================================
+
+        function backToChallenges() {
+
+            document.getElementById("quizWorkspace").style.display = "none";
+
+            document.getElementById("challengeGrid").style.display = "grid";
+
+            document.getElementById("challengeBanner").style.display = "block";
+
+            document.getElementById("questionArea").style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+</html>

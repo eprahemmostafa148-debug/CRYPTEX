@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRYPTEX | Caesar Visualization</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .visual-workspace {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 30px;
+            background: #14263B;
+            border: 1px solid #26384C;
+            border-radius: 15px;
+        }
+
+        .visual-workspace label {
+            display: block;
+            color: #E8F0F7;
+            margin: 18px 0 8px;
+            font-weight: 600;
+        }
+
+        .visual-workspace input,
+        .visual-workspace textarea {
+            width: 100%;
+            padding: 13px;
+            background: #0A1626;
+            color: #E8F0F7;
+            border: 1px solid #26384C;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .visual-workspace textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .visual-workspace input:focus,
+        .visual-workspace textarea:focus {
+            border-color: #20C982;
+        }
+
+        .visual-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .visual-buttons button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #20C982;
+            color: #0A1626;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .visual-buttons button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .visual-buttons button.secondary {
+            background: #26384C;
+            color: #E8F0F7;
+        }
+
+        .visual-buttons button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .visual-result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 10px;
+            color: #E8F0F7;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .visual-result h3,
+        .alphabet-container h3,
+        .animation-section h3,
+        .steps-container h3 {
+            color: #20C982;
+            margin-bottom: 15px;
+        }
+
+        .alphabet-container,
+        .animation-section,
+        .steps-container {
+            margin-top: 30px;
+        }
+
+        .alphabet-container {
+            overflow-x: auto;
+        }
+
+        .alphabet-grid {
+            display: grid;
+            grid-template-columns: repeat(13, minmax(35px, 1fr));
+            gap: 7px;
+            min-width: 520px;
+        }
+
+        .letter-box {
+            padding: 10px 4px;
+            text-align: center;
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 7px;
+            color: #E8F0F7;
+            transition: 0.3s;
+        }
+
+        .letter-box.active {
+            background: #20C982;
+            color: #0A1626;
+            border-color: #20C982;
+            transform: scale(1.08);
+            font-weight: 800;
+        }
+
+        .letter-box.target {
+            border-color: #FF9F43;
+            color: #FF9F43;
+        }
+
+        .animation-section {
+            padding: 22px;
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 12px;
+        }
+
+        .animation-status {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            color: #91A4B8;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #26384C;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #20C982;
+            transition: width 0.3s;
+        }
+
+        .letter-animation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            min-height: 150px;
+        }
+
+        .animation-letter {
+            width: 85px;
+            height: 85px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            font-size: 32px;
+            font-weight: 800;
+            background: #14263B;
+            border: 2px solid #26384C;
+            color: #E8F0F7;
+        }
+
+        .animation-letter.original {
+            border-color: #38BDF8;
+        }
+
+        .animation-letter.transformed {
+            border-color: #20C982;
+            color: #20C982;
+            background: #102D2A;
+        }
+
+        .animation-arrow {
+            font-size: 28px;
+            color: #FF9F43;
+        }
+
+        .animation-info {
+            text-align: center;
+            color: #91A4B8;
+            margin-top: 18px;
+            line-height: 1.7;
+        }
+
+        .steps-container .step-item {
+            padding: 12px 15px;
+            margin-top: 10px;
+            background: #0A1626;
+            border-left: 3px solid #26384C;
+            border-radius: 6px;
+            color: #E8F0F7;
+            transition: 0.2s;
+        }
+
+        .steps-container .step-item.current {
+            border-left-color: #20C982;
+            background: #102D2A;
+        }
+
+        .final-result {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: #102D2A;
+            border: 1px solid #20C982;
+            border-radius: 12px;
+            text-align: center;
+            animation: resultAppear 0.6s ease;
+        }
+
+        .final-result.show {
+            display: block;
+        }
+
+        .final-result h3 {
+            color: #20C982;
+            margin-bottom: 12px;
+        }
+
+        .final-result .result-label {
+            color: #91A4B8;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .final-result .result-text {
+            color: #20C982;
+            font-size: 25px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+            margin: 12px 0;
+        }
+
+        .final-result .result-details {
+            color: #91A4B8;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @keyframes resultAppear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .visual-note {
+            color: #91A4B8;
+            font-size: 13px;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .visual-workspace {
+                padding: 20px 15px;
+            }
+
+            .animation-letter {
+                width: 65px;
+                height: 65px;
+                font-size: 25px;
+            }
+
+            .letter-animation {
+                gap: 12px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="workspace.html">Workspace</a>
+        </nav>
+
+        <a href="visual-lab.html" class="nav-button">
+            Visual Lab
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <section class="algorithms-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    INTERACTIVE VISUALIZATION
+                </span>
+
+                <h2>
+                    Caesar Cipher <span>Visualization</span>
+                </h2>
+
+                <p class="visual-intro">
+                    Explore how the Caesar Cipher shifts letters through
+                    the alphabet with a step-by-step animated experience.
+                </p>
+
+            </div>
+
+
+            <div class="visual-container">
+
+                <div class="visual-workspace">
+
+                    <label for="visualInput">Enter Your Message</label>
+
+                    <textarea id="visualInput"
+                        placeholder="Example: HELLO CRYPTEX"></textarea>
+
+
+                    <label for="visualShift">Shift Value (0 - 25)</label>
+
+                    <input type="number" id="visualShift"
+                        value="3" min="0" max="25">
+
+
+                    <div class="visual-buttons">
+
+                        <button onclick="prepareVisualization(false)">
+                            Encrypt
+                        </button>
+
+                        <button class="secondary"
+                            onclick="prepareVisualization(true)">
+                            Decrypt
+                        </button>
+
+                        <button class="secondary" onclick="resetVisualization()">
+                            Reset
+                        </button>
+
+                    </div>
+
+
+                    <div class="visual-result" id="visualResult">
+
+                        <h3>Visualization Result</h3>
+
+                        <p>Your result will appear here.</p>
+
+                    </div>
+
+
+                    <div class="animation-section">
+
+                        <h3>Live Animation</h3>
+
+                        <div class="animation-status">
+                            <span id="animationStatus">Ready</span>
+                            <span id="stepCounter">Step 0 / 0</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+
+                        <div class="letter-animation" id="letterAnimation">
+
+                            <div class="animation-letter original">?</div>
+
+                            <div class="animation-arrow">→</div>
+
+                            <div class="animation-letter transformed">?</div>
+
+                        </div>
+
+                        <p class="animation-info" id="animationInfo">
+                            Enter a message and click Encrypt or Decrypt
+                            to start the visualization.
+                        </p>
+
+
+                        <div class="visual-buttons">
+
+                            <button onclick="playAnimation()" id="playButton">
+                                Play
+                            </button>
+
+                            <button class="secondary"
+                                onclick="pauseAnimation()" id="pauseButton">
+                                Pause
+                            </button>
+
+                            <button class="secondary"
+                                onclick="previousStep()" id="previousButton">
+                                Previous Step
+                            </button>
+
+                            <button class="secondary"
+                                onclick="nextStep()" id="nextButton">
+                                Next Step
+                            </button>
+
+                            <button class="secondary"
+                                onclick="restartAnimation()" id="restartButton">
+                                Restart
+                            </button>
+
+                        </div>
+
+                        <p class="visual-note">
+                            Use the controls to watch the transformation
+                            of each letter individually.
+                        </p>
+
+                    </div>
+
+
+                    <div class="alphabet-container">
+
+                        <h3>Alphabet Transformation</h3>
+
+                        <div class="alphabet-grid" id="alphabetGrid"></div>
+
+                        <p class="visual-note">
+                            Blue represents the original letter.
+                            Green represents the transformed letter.
+                        </p>
+
+                    </div>
+
+
+                    <div class="steps-container" id="stepsContainer">
+
+                        <h3>Transformation Steps</h3>
+
+                        <p class="visual-note">
+                            The transformation steps will appear here.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Final Result - At the Bottom -->
+
+                    <div class="final-result" id="finalResult">
+
+                        <h3 id="finalTitle">Encryption Completed!</h3>
+
+                        <p class="result-label" id="finalLabel">
+                            Final Encrypted Message
+                        </p>
+
+                        <div class="result-text" id="finalText"></div>
+
+                        <p class="result-details" id="finalDetails"></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <p>Understand. Encrypt. Secure.</p>
+
+        <span class="copyright">
+            © 2026 CRYPTEX. All Rights Reserved.
+        </span>
+
+    </footer>
+
+
+    <script>
+
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+        let animationSteps = [];
+
+        let currentStep = 0;
+
+        let animationTimer = null;
+
+        let animationRunning = false;
+
+        let finalMessage = "";
+
+        let originalMessage = "";
+
+        let currentShift = 0;
+
+        let currentDecrypt = false;
+
+
+        function createAlphabetGrid(shift, currentLetter = null) {
+
+            const grid = document.getElementById("alphabetGrid");
+
+            grid.innerHTML = "";
+
+            for (let i = 0; i < 26; i++) {
+
+                const shiftedIndex = (i + shift + 26) % 26;
+
+                const box = document.createElement("div");
+
+                box.className = "letter-box";
+
+                if (currentLetter !== null && i === currentLetter) {
+                    box.classList.add("active");
+                }
+
+                if (currentLetter !== null && shiftedIndex === currentLetter) {
+                    box.classList.add("target");
+                }
+
+                box.innerHTML = `
+                    <strong>${alphabet[i]}</strong>
+                    <br>
+                    ↓
+                    <br>
+                    <strong>${alphabet[shiftedIndex]}</strong>
+                `;
+
+                grid.appendChild(box);
+
+            }
+
+        }
+
+
+        function prepareVisualization(decrypt) {
+
+            pauseAnimation();
+
+            document.getElementById("finalResult").classList.remove("show");
+
+            const message = document.getElementById("visualInput").value;
+
+            const shiftInput = document.getElementById("visualShift").value;
+
+            const shift = Number(shiftInput);
+
+            if (!message.trim()) {
+
+                showError("Please enter a message first.");
+
+                return;
+
+            }
+
+            if (shiftInput.trim() === "" ||
+                !Number.isInteger(shift) ||
+                shift < 0 || shift > 25) {
+
+                showError("Please enter a shift value between 0 and 25.");
+
+                return;
+
+            }
+
+            const actualShift = decrypt ? -shift : shift;
+
+            animationSteps = [];
+
+            let result = "";
+
+            originalMessage = message;
+
+            currentShift = shift;
+
+            currentDecrypt = decrypt;
+
+            for (let i = 0; i < message.length; i++) {
+
+                const character = message[i];
+
+                if (/[a-zA-Z]/.test(character)) {
+
+                    const isUpperCase = character === character.toUpperCase();
+
+                    const base = isUpperCase ? 65 : 97;
+
+                    const originalPosition = character.charCodeAt(0) - base;
+
+                    const newPosition =
+                        (originalPosition + actualShift + 26) % 26;
+
+                    const newCharacter =
+                        String.fromCharCode(base + newPosition);
+
+                    result += newCharacter;
+
+                    animationSteps.push({
+                        original: character,
+                        transformed: newCharacter,
+                        originalPosition: originalPosition,
+                        newPosition: newPosition,
+                        shift: shift,
+                        decrypt: decrypt
+                    });
+
+                } else {
+
+                    result += character;
+
+                }
+
+            }
+
+            finalMessage = result;
+
+            document.getElementById("visualResult").innerHTML = `
+                <h3>${decrypt ? "Decrypted Message" : "Encrypted Message"}</h3>
+                <p><strong>Original:</strong> ${escapeHTML(message)}</p>
+                <p><strong>Result:</strong> ${escapeHTML(result)}</p>
+                <p><strong>Shift:</strong> ${shift}</p>
+                <p><strong>Operation:</strong>
+                    ${decrypt ? "Decryption" : "Encryption"}
+                </p>
+            `;
+
+            document.getElementById("stepsContainer").innerHTML = `
+                <h3>Transformation Steps</h3>
+                <div id="stepList"></div>
+            `;
+
+            animationSteps.forEach((step, index) => {
+
+                const item = document.createElement("div");
+
+                item.className = "step-item";
+
+                item.id = "step-" + index;
+
+                item.textContent =
+                    `${index + 1}. ${step.original} → ${step.transformed}
+                    (Position ${step.originalPosition} → ${step.newPosition})`;
+
+                document.getElementById("stepList").appendChild(item);
+
+            });
+
+            currentStep = 0;
+
+            createAlphabetGrid(actualShift);
+
+            if (animationSteps.length === 0) {
+
+                document.getElementById("animationInfo").textContent =
+                    "No letters found to animate.";
+
+                document.getElementById("animationStatus").textContent =
+                    "Completed";
+
+                document.getElementById("stepCounter").textContent =
+                    "Step 0 / 0";
+
+                document.getElementById("letterAnimation").innerHTML =
+                    "<p>No letters to transform.</p>";
+
+                updateProgress();
+
+                return;
+
+            }
+
+            showStep();
+
+        }
+
+
+        function showStep() {
+
+            if (animationSteps.length === 0) return;
+
+            const step = animationSteps[currentStep];
+
+            document.getElementById("letterAnimation").innerHTML = `
+                <div class="animation-letter original">
+                    ${step.original}
+                </div>
+
+                <div class="animation-arrow">→</div>
+
+                <div class="animation-letter transformed">
+                    ${step.transformed}
+                </div>
+            `;
+
+            document.getElementById("animationInfo").innerHTML = `
+                Character <strong>${currentStep + 1}</strong>:
+                ${step.decrypt ? "Move backward" : "Move forward"}
+                by ${step.shift} positions.
+                <br>
+                ${step.original} changes into ${step.transformed}.
+            `;
+
+            document.getElementById("stepCounter").textContent =
+                `Step ${currentStep + 1} / ${animationSteps.length}`;
+
+            document.getElementById("animationStatus").textContent =
+                animationRunning ? "Playing" :
+                currentStep === animationSteps.length - 1 ? "Completed" : "Paused";
+
+            const listItems = document.querySelectorAll(".step-item");
+
+            listItems.forEach((item, index) => {
+
+                item.classList.toggle("current", index === currentStep);
+
+            });
+
+            const shiftDirection = step.decrypt ? -step.shift : step.shift;
+
+            createAlphabetGrid(shiftDirection, step.originalPosition);
+
+            updateProgress();
+
+            document.getElementById("previousButton").disabled =
+                currentStep === 0;
+
+            document.getElementById("nextButton").disabled =
+                currentStep === animationSteps.length - 1;
+
+            if (currentStep === animationSteps.length - 1 && !animationRunning) {
+                showFinalResult();
+            }
+
+        }
+
+
+        function showFinalResult() {
+
+            const finalBox = document.getElementById("finalResult");
+
+            document.getElementById("finalTitle").textContent =
+                currentDecrypt ? "Decryption Completed!" : "Encryption Completed!";
+
+            document.getElementById("finalLabel").textContent =
+                currentDecrypt ? "Final Decrypted Message" : "Final Encrypted Message";
+
+            document.getElementById("finalText").textContent = finalMessage;
+
+            document.getElementById("finalDetails").textContent =
+                `Original Message: ${originalMessage} | Shift: ${currentShift}`;
+
+            finalBox.classList.add("show");
+
+        }
+
+
+        function updateProgress() {
+
+            const total = animationSteps.length;
+
+            const percentage = total === 0 ? 0 :
+                ((currentStep + 1) / total) * 100;
+
+            document.getElementById("progressFill").style.width =
+                percentage + "%";
+
+        }
+
+
+        function playAnimation() {
+
+            if (animationSteps.length === 0) return;
+
+            if (currentStep >= animationSteps.length - 1) {
+                currentStep = 0;
+                document.getElementById("finalResult").classList.remove("show");
+            }
+
+            pauseAnimation();
+
+            animationRunning = true;
+
+            showStep();
+
+            document.getElementById("finalResult").classList.remove("show");
+
+            animationTimer = setInterval(() => {
+
+                if (currentStep < animationSteps.length - 1) {
+
+                    currentStep++;
+
+                    showStep();
+
+                } else {
+
+                    pauseAnimation();
+
+                    document.getElementById("animationStatus").textContent =
+                        "Completed";
+
+                    showFinalResult();
+
+                }
+
+            }, 1000);
+
+        }
+
+
+        function pauseAnimation() {
+
+            if (animationTimer !== null) {
+
+                clearInterval(animationTimer);
+
+                animationTimer = null;
+
+            }
+
+            animationRunning = false;
+
+            if (animationSteps.length > 0) {
+
+                document.getElementById("animationStatus").textContent =
+                    currentStep === animationSteps.length - 1 ?
+                    "Completed" : "Paused";
+
+            }
+
+        }
+
+
+        function nextStep() {
+
+            pauseAnimation();
+
+            if (currentStep < animationSteps.length - 1) {
+
+                currentStep++;
+
+                showStep();
+
+            }
+
+        }
+
+
+        function previousStep() {
+
+            pauseAnimation();
+
+            if (currentStep > 0) {
+
+                currentStep--;
+
+                document.getElementById("finalResult").classList.remove("show");
+
+                showStep();
+
+            }
+
+        }
+
+
+        function restartAnimation() {
+
+            pauseAnimation();
+
+            if (animationSteps.length === 0) return;
+
+            currentStep = 0;
+
+            document.getElementById("finalResult").classList.remove("show");
+
+            showStep();
+
+        }
+
+
+        function showError(message) {
+
+            document.getElementById("visualResult").innerHTML = `
+                <h3>Input Error</h3>
+                <p>${escapeHTML(message)}</p>
+            `;
+
+        }
+
+
+        function escapeHTML(text) {
+
+            return text.replace(/[&<>"']/g, function (character) {
+
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                };
+
+                return entities[character];
+
+            });
+
+        }
+
+
+        function resetVisualization() {
+
+            pauseAnimation();
+
+            animationSteps = [];
+
+            currentStep = 0;
+
+            finalMessage = "";
+
+            originalMessage = "";
+
+            document.getElementById("visualInput").value = "";
+
+            document.getElementById("visualShift").value = 3;
+
+            document.getElementById("visualResult").innerHTML = `
+                <h3>Visualization Result</h3>
+                <p>Your result will appear here.</p>
+            `;
+
+            document.getElementById("finalResult").classList.remove("show");
+
+            document.getElementById("letterAnimation").innerHTML = `
+                <div class="animation-letter original">?</div>
+                <div class="animation-arrow">→</div>
+                <div class="animation-letter transformed">?</div>
+            `;
+
+            document.getElementById("animationInfo").textContent =
+                "Enter a message and click Encrypt or Decrypt to start.";
+
+            document.getElementById("animationStatus").textContent = "Ready";
+
+            document.getElementById("stepCounter").textContent = "Step 0 / 0";
+
+            document.getElementById("progressFill").style.width = "0%";
+
+            document.getElementById("stepsContainer").innerHTML = `
+                <h3>Transformation Steps</h3>
+                <p class="visual-note">
+                    The transformation steps will appear here.
+                </p>
+            `;
+
+            createAlphabetGrid(3);
+
+            document.getElementById("previousButton").disabled = true;
+
+            document.getElementById("nextButton").disabled = true;
+
+        }
+
+
+        createAlphabetGrid(3);
+
+        document.getElementById("previousButton").disabled = true;
+
+        document.getElementById("nextButton").disabled = true;
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRYPTEX | Playfair Visualization</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .visual-container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .visual-intro {
+            max-width: 750px;
+            margin: auto;
+            color: #91A4B8;
+            line-height: 1.7;
+        }
+
+        .visual-workspace {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 30px;
+            background: #14263B;
+            border: 1px solid #26384C;
+            border-radius: 15px;
+        }
+
+        .visual-workspace label {
+            display: block;
+            color: #E8F0F7;
+            margin: 18px 0 8px;
+            font-weight: 600;
+        }
+
+        .visual-workspace input,
+        .visual-workspace textarea {
+            width: 100%;
+            padding: 13px;
+            background: #0A1626;
+            color: #E8F0F7;
+            border: 1px solid #26384C;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .visual-workspace textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .visual-workspace input:focus,
+        .visual-workspace textarea:focus {
+            border-color: #20C982;
+        }
+
+        .visual-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .visual-buttons button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #20C982;
+            color: #0A1626;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .visual-buttons button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .visual-buttons button.secondary {
+            background: #26384C;
+            color: #E8F0F7;
+        }
+
+        .visual-buttons button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .visual-result,
+        .animation-section,
+        .matrix-section,
+        .steps-container {
+            margin-top: 30px;
+            padding: 22px;
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 12px;
+        }
+
+        .visual-result h3,
+        .animation-section h3,
+        .matrix-section h3,
+        .steps-container h3 {
+            color: #20C982;
+            margin-bottom: 15px;
+        }
+
+        .visual-result p {
+            color: #E8F0F7;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .matrix-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .playfair-matrix {
+            display: grid;
+            grid-template-columns: repeat(5, 55px);
+            gap: 8px;
+        }
+
+        .matrix-cell {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #14263B;
+            border: 1px solid #26384C;
+            border-radius: 8px;
+            color: #E8F0F7;
+            font-size: 21px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .matrix-cell.active {
+            background: #20C982;
+            color: #0A1626;
+            border-color: #20C982;
+            transform: scale(1.08);
+        }
+
+        .matrix-cell.second-active {
+            background: #FF9F43;
+            color: #0A1626;
+            border-color: #FF9F43;
+            transform: scale(1.08);
+        }
+
+        .matrix-cell.output-active {
+            border: 2px solid #38BDF8;
+            color: #38BDF8;
+        }
+
+        .matrix-key {
+            text-align: center;
+            color: #91A4B8;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .animation-status {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            color: #91A4B8;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #26384C;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #20C982;
+            transition: width 0.3s;
+        }
+
+        .pair-animation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            min-height: 130px;
+        }
+
+        .pair-box {
+            display: flex;
+            gap: 8px;
+        }
+
+        .pair-letter {
+            width: 65px;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #14263B;
+            border: 2px solid #38BDF8;
+            border-radius: 10px;
+            color: #E8F0F7;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .pair-letter.output {
+            border-color: #20C982;
+            color: #20C982;
+        }
+
+        .pair-arrow {
+            color: #FF9F43;
+            font-size: 28px;
+        }
+
+        .animation-info {
+            text-align: center;
+            color: #91A4B8;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        .rule-label {
+            display: inline-block;
+            padding: 7px 13px;
+            background: #14263B;
+            border: 1px solid #38BDF8;
+            border-radius: 20px;
+            color: #38BDF8;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .steps-container .step-item {
+            padding: 13px 15px;
+            margin-top: 10px;
+            background: #14263B;
+            border-left: 3px solid #26384C;
+            border-radius: 6px;
+            color: #E8F0F7;
+            line-height: 1.7;
+            transition: 0.2s;
+        }
+
+        .steps-container .step-item.current {
+            border-left-color: #20C982;
+            background: #102D2A;
+        }
+
+        .final-result {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: #102D2A;
+            border: 1px solid #20C982;
+            border-radius: 12px;
+            text-align: center;
+            animation: resultAppear 0.6s ease;
+        }
+
+        .final-result.show {
+            display: block;
+        }
+
+        .final-result h3 {
+            color: #20C982;
+            margin-bottom: 12px;
+        }
+
+        .result-label {
+            color: #91A4B8;
+            font-size: 13px;
+        }
+
+        .result-text {
+            color: #20C982;
+            font-size: 25px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+            margin: 12px 0;
+        }
+
+        .result-details {
+            color: #91A4B8;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .visual-note {
+            color: #91A4B8;
+            font-size: 13px;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        @keyframes resultAppear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .visual-workspace {
+                padding: 20px 15px;
+            }
+
+            .playfair-matrix {
+                grid-template-columns: repeat(5, 45px);
+                gap: 5px;
+            }
+
+            .matrix-cell {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+
+            .pair-letter {
+                width: 52px;
+                height: 58px;
+                font-size: 21px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="workspace.html">Workspace</a>
+        </nav>
+
+        <a href="visual-lab.html" class="nav-button">
+            Visual Lab
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <section class="algorithms-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    INTERACTIVE VISUALIZATION
+                </span>
+
+                <h2>
+                    Playfair <span>Matrix</span>
+                </h2>
+
+                <p class="visual-intro">
+                    Explore how the Playfair Cipher uses a 5x5 key matrix
+                    to encrypt and decrypt pairs of letters.
+                </p>
+
+            </div>
+
+
+            <div class="visual-container">
+
+                <div class="visual-workspace">
+
+                    <label for="visualInput">Enter Your Message</label>
+
+                    <textarea id="visualInput"
+                        placeholder="Example: HELLO"></textarea>
+
+
+                    <label for="visualKey">Enter Your Keyword</label>
+
+                    <input type="text" id="visualKey"
+                        placeholder="Example: MONARCHY">
+
+
+                    <div class="visual-buttons">
+
+                        <button onclick="prepareVisualization(false)">
+                            Encrypt
+                        </button>
+
+                        <button onclick="prepareVisualization(true)">
+                            Decrypt
+                        </button>
+
+                        <button class="secondary" onclick="resetVisualization()">
+                            Reset
+                        </button>
+
+                    </div>
+
+
+                    <div class="matrix-section">
+
+                        <h3>5 × 5 Playfair Key Matrix</h3>
+
+                        <div class="matrix-wrapper">
+
+                            <div class="playfair-matrix" id="matrixGrid"></div>
+
+                        </div>
+
+                        <p class="matrix-key">
+                            The letters I and J share the same cell.
+                        </p>
+
+                    </div>
+
+
+                    <div class="visual-result" id="visualResult">
+
+                        <h3>Visualization Result</h3>
+
+                        <p>Your result will appear here.</p>
+
+                    </div>
+
+
+                    <div class="animation-section">
+
+                        <h3>Live Animation</h3>
+
+                        <div class="animation-status">
+
+                            <span id="animationStatus">Ready</span>
+
+                            <span id="stepCounter">Pair 0 / 0</span>
+
+                        </div>
+
+
+                        <div class="progress-track">
+
+                            <div class="progress-fill" id="progressFill"></div>
+
+                        </div>
+
+
+                        <div class="pair-animation" id="pairAnimation">
+
+                            <div class="pair-box">
+                                <div class="pair-letter">?</div>
+                                <div class="pair-letter">?</div>
+                            </div>
+
+                            <div class="pair-arrow">→</div>
+
+                            <div class="pair-box">
+                                <div class="pair-letter output">?</div>
+                                <div class="pair-letter output">?</div>
+                            </div>
+
+                        </div>
+
+
+                        <p class="animation-info" id="animationInfo">
+                            Enter a message and keyword, then click Encrypt or Decrypt.
+                        </p>
+
+
+                        <div style="text-align:center;">
+                            <span class="rule-label" id="ruleLabel">
+                                Waiting for input
+                            </span>
+                        </div>
+
+
+                        <div class="visual-buttons">
+
+                            <button onclick="playAnimation()">
+                                Play
+                            </button>
+
+                            <button class="secondary" onclick="pauseAnimation()">
+                                Pause
+                            </button>
+
+                            <button class="secondary" id="previousButton"
+                                onclick="previousStep" disabled>
+                                Previous Step
+                            </button>
+
+                            <button class="secondary" id="nextButton"
+                                onclick="nextStep" disabled>
+                                Next Step
+                            </button>
+
+                            <button class="secondary" onclick="restartAnimation()">
+                                Restart
+                            </button>
+
+                        </div>
+
+                        <p class="visual-note">
+                            Watch how each pair of letters moves through
+                            the matrix according to the Playfair rules.
+                        </p>
+
+                    </div>
+
+
+                    <div class="steps-container" id="stepsContainer">
+
+                        <h3>Transformation Steps</h3>
+
+                        <p class="visual-note">
+                            The transformation steps will appear here.
+                        </p>
+
+                    </div>
+
+
+                    <div class="final-result" id="finalResult">
+
+                        <h3 id="finalTitle">Encryption Completed!</h3>
+
+                        <p class="result-label" id="finalLabel">
+                            Final Encrypted Message
+                        </p>
+
+                        <div class="result-text" id="finalText"></div>
+
+                        <p class="result-details" id="finalDetails"></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <p>Understand. Encrypt. Secure.</p>
+
+        <span class="copyright">
+            © 2026 CRYPTEX. All Rights Reserved.
+        </span>
+
+    </footer>
+
+
+    <script>
+
+        const alphabet = "ABCDEFGHIKLMNOPQRSTUVWXYZ";
+
+        let matrix = [];
+
+        let animationSteps = [];
+
+        let currentStep = 0;
+
+        let animationTimer = null;
+
+        let finalMessage = "";
+
+        let originalMessage = "";
+
+        let currentKey = "";
+
+        let currentDecrypt = false;
+
+
+        function escapeHTML(text) {
+
+            return String(text).replace(/[&<>"']/g, function (character) {
+
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                };
+
+                return entities[character];
+
+            });
+
+        }
+
+
+        function buildMatrix(key) {
+
+            let cleanKey = key.toUpperCase().replace(/J/g, "I");
+
+            cleanKey = cleanKey.replace(/[^A-Z]/g, "");
+
+            let letters = "";
+
+            for (const char of cleanKey + alphabet) {
+
+                if (!letters.includes(char) && alphabet.includes(char)) {
+                    letters += char;
+                }
+
+            }
+
+            matrix = [];
+
+            for (let row = 0; row < 5; row++) {
+
+                matrix.push(
+                    letters.slice(row * 5, row * 5 + 5).split("")
+                );
+
+            }
+
+            return matrix;
+
+        }
+
+
+        function getPosition(letter) {
+
+            if (letter === "J") {
+                letter = "I";
+            }
+
+            for (let row = 0; row < 5; row++) {
+
+                for (let col = 0; col < 5; col++) {
+
+                    if (matrix[row][col] === letter) {
+
+                        return { row, col };
+
+                    }
+
+                }
+
+            }
+
+            return null;
+
+        }
+
+
+        function displayMatrix(activePositions = [], outputPositions = []) {
+
+            const grid = document.getElementById("matrixGrid");
+
+            grid.innerHTML = "";
+
+            for (let row = 0; row < 5; row++) {
+
+                for (let col = 0; col < 5; col++) {
+
+                    const cell = document.createElement("div");
+
+                    cell.className = "matrix-cell";
+
+                    cell.textContent = matrix[row][col];
+
+                    const isActive = activePositions.some(position =>
+                        position.row === row && position.col === col
+                    );
+
+                    const isOutput = outputPositions.some(position =>
+                        position.row === row && position.col === col
+                    );
+
+                    if (isActive) {
+                        cell.classList.add("active");
+                    }
+
+                    if (isOutput && !isActive) {
+                        cell.classList.add("output-active");
+                    }
+
+                    grid.appendChild(cell);
+
+                }
+
+            }
+
+        }
+
+
+        function preparePairs(message) {
+
+            let cleanText = message.toUpperCase().replace(/J/g, "I");
+
+            cleanText = cleanText.replace(/[^A-Z]/g, "");
+
+            let pairs = [];
+
+            let i = 0;
+
+            while (i < cleanText.length) {
+
+                const first = cleanText[i];
+
+                const second = cleanText[i + 1];
+
+                if (!second) {
+
+                    const filler = first === "X" ? "Q" : "X";
+
+                    pairs.push(first + filler);
+
+                    i++;
+
+                } else if (first === second) {
+
+                    const filler = first === "X" ? "Q" : "X";
+
+                    pairs.push(first + filler);
+
+                    i++;
+
+                } else {
+
+                    pairs.push(first + second);
+
+                    i += 2;
+
+                }
+
+            }
+
+            return pairs;
+
+        }
+
+
+        function transformPair(pair, decrypt) {
+
+            const first = pair[0];
+
+            const second = pair[1];
+
+            const pos1 = getPosition(first);
+
+            const pos2 = getPosition(second);
+
+            let output1;
+
+            let output2;
+
+            let outputPos1;
+
+            let outputPos2;
+
+            let rule;
+
+            if (pos1.row === pos2.row) {
+
+                rule = "Same Row";
+
+                const direction = decrypt ? -1 : 1;
+
+                const col1 = (pos1.col + direction + 5) % 5;
+
+                const col2 = (pos2.col + direction + 5) % 5;
+
+                output1 = matrix[pos1.row][col1];
+
+                output2 = matrix[pos2.row][col2];
+
+                outputPos1 = { row: pos1.row, col: col1 };
+
+                outputPos2 = { row: pos2.row, col: col2 };
+
+            } else if (pos1.col === pos2.col) {
+
+                rule = "Same Column";
+
+                const direction = decrypt ? -1 : 1;
+
+                const row1 = (pos1.row + direction + 5) % 5;
+
+                const row2 = (pos2.row + direction + 5) % 5;
+
+                output1 = matrix[row1][pos1.col];
+
+                output2 = matrix[row2][pos2.col];
+
+                outputPos1 = { row: row1, col: pos1.col };
+
+                outputPos2 = { row: row2, col: pos2.col };
+
+            } else {
+
+                rule = "Rectangle Rule";
+
+                output1 = matrix[pos1.row][pos2.col];
+
+                output2 = matrix[pos2.row][pos1.col];
+
+                outputPos1 = {
+                    row: pos1.row,
+                    col: pos2.col
+                };
+
+                outputPos2 = {
+                    row: pos2.row,
+                    col: pos1.col
+                };
+
+            }
+
+            return {
+
+                input: pair,
+
+                output: output1 + output2,
+
+                rule: rule,
+
+                positions: [pos1, pos2],
+
+                outputPositions: [outputPos1, outputPos2]
+
+            };
+
+        }
+
+
+        function prepareVisualization(decrypt) {
+
+            pauseAnimation();
+
+            document.getElementById("finalResult").classList.remove("show");
+
+            const message = document.getElementById("visualInput").value;
+
+            const key = document.getElementById("visualKey").value;
+
+            if (!message.trim()) {
+
+                showError("Please enter a message first.");
+
+                return;
+
+            }
+
+            if (!/[A-Za-z]/.test(message)) {
+
+                showError("Please enter at least one English letter.");
+
+                return;
+
+            }
+
+            if (!key.trim() || !/[A-Za-z]/.test(key)) {
+
+                showError("Please enter a valid keyword.");
+
+                return;
+
+            }
+
+            currentKey = key.toUpperCase();
+
+            currentDecrypt = decrypt;
+
+            originalMessage = message;
+
+            buildMatrix(key);
+
+            displayMatrix();
+
+            const pairs = preparePairs(message);
+
+            animationSteps = [];
+
+            let result = "";
+
+            for (const pair of pairs) {
+
+                const step = transformPair(pair, decrypt);
+
+                animationSteps.push(step);
+
+                result += step.output;
+
+            }
+
+            finalMessage = result;
+
+            document.getElementById("visualResult").innerHTML = `
+                <h3>${decrypt ? "Decrypted Message" : "Encrypted Message"}</h3>
+
+                <p><strong>Original:</strong> ${escapeHTML(message)}</p>
+
+                <p><strong>Keyword:</strong> ${escapeHTML(key)}</p>
+
+                <p><strong>Prepared Pairs:</strong> ${pairs.join(" ")}</p>
+
+                <p><strong>Result:</strong> ${escapeHTML(result)}</p>
+
+                <p><strong>Operation:</strong>
+                    ${decrypt ? "Decryption" : "Encryption"}
+                </p>
+            `;
+
+            document.getElementById("stepsContainer").innerHTML = `
+                <h3>Transformation Steps</h3>
+                <div id="stepList"></div>
+            `;
+
+            animationSteps.forEach((step, index) => {
+
+                const item = document.createElement("div");
+
+                item.className = "step-item";
+
+                item.id = "step-" + index;
+
+                item.textContent =
+                    `${index + 1}. ${step.input} → ${step.output} | ${step.rule}`;
+
+                document.getElementById("stepList").appendChild(item);
+
+            });
+
+            currentStep = 0;
+
+            if (animationSteps.length > 0) {
+
+                showStep();
+
+            }
+
+        }
+
+
+        function showStep() {
+
+            if (animationSteps.length === 0) return;
+
+            const step = animationSteps[currentStep];
+
+            document.getElementById("pairAnimation").innerHTML = `
+                <div class="pair-box">
+
+                    <div class="pair-letter">${step.input[0]}</div>
+
+                    <div class="pair-letter">${step.input[1]}</div>
+
+                </div>
+
+                <div class="pair-arrow">→</div>
+
+                <div class="pair-box">
+
+                    <div class="pair-letter output">${step.output[0]}</div>
+
+                    <div class="pair-letter output">${step.output[1]}</div>
+
+                </div>
+            `;
+
+            document.getElementById("animationInfo").innerHTML = `
+                Pair <strong>${currentStep + 1}</strong>:
+                ${step.input} changes into ${step.output}.
+                <br>
+                Rule applied: <strong>${step.rule}</strong>.
+            `;
+
+            document.getElementById("ruleLabel").textContent = step.rule;
+
+            document.getElementById("stepCounter").textContent =
+                `Pair ${currentStep + 1} / ${animationSteps.length}`;
+
+            document.getElementById("animationStatus").textContent =
+                animationTimer ? "Playing" :
+                currentStep === animationSteps.length - 1 ?
+                "Completed" : "Paused";
+
+            displayMatrix(step.positions, step.outputPositions);
+
+            document.querySelectorAll(".step-item").forEach((item, index) => {
+
+                item.classList.toggle("current", index === currentStep);
+
+            });
+
+            const percentage =
+                ((currentStep + 1) / animationSteps.length) * 100;
+
+            document.getElementById("progressFill").style.width =
+                percentage + "%";
+
+            document.getElementById("previousButton").disabled =
+                currentStep === 0;
+
+            document.getElementById("nextButton").disabled =
+                currentStep === animationSteps.length - 1;
+
+            if (currentStep === animationSteps.length - 1 && !animationTimer) {
+
+                showFinalResult();
+
+            }
+
+        }
+
+
+        function showFinalResult() {
+
+            document.getElementById("finalTitle").textContent =
+                currentDecrypt ?
+                "Decryption Completed!" :
+                "Encryption Completed!";
+
+            document.getElementById("finalLabel").textContent =
+                currentDecrypt ?
+                "Final Decrypted Message" :
+                "Final Encrypted Message";
+
+            document.getElementById("finalText").textContent = finalMessage;
+
+            document.getElementById("finalDetails").textContent =
+                `Keyword: ${currentKey} | Pairs Processed: ${animationSteps.length}`;
+
+            document.getElementById("finalResult").classList.add("show");
+
+        }
+
+
+        function playAnimation() {
+
+            if (animationSteps.length === 0) return;
+
+            pauseAnimation();
+
+            if (currentStep >= animationSteps.length - 1) {
+
+                currentStep = 0;
+
+                document.getElementById("finalResult").classList.remove("show");
+
+            }
+
+            animationTimer = setInterval(() => {
+
+                if (currentStep < animationSteps.length - 1) {
+
+                    currentStep++;
+
+                    showStep();
+
+                } else {
+
+                    pauseAnimation();
+
+                    showFinalResult();
+
+                    document.getElementById("animationStatus").textContent =
+                        "Completed";
+
+                }
+
+            }, 1300);
+
+            document.getElementById("finalResult").classList.remove("show");
+
+            showStep();
+
+        }
+
+
+        function pauseAnimation() {
+
+            if (animationTimer !== null) {
+
+                clearInterval(animationTimer);
+
+                animationTimer = null;
+
+            }
+
+            if (animationSteps.length > 0) {
+
+                document.getElementById("animationStatus").textContent =
+                    currentStep === animationSteps.length - 1 ?
+                    "Completed" : "Paused";
+
+            }
+
+        }
+
+
+        function nextStep() {
+
+            pauseAnimation();
+
+            if (currentStep < animationSteps.length - 1) {
+
+                currentStep++;
+
+                document.getElementById("finalResult").classList.remove("show");
+
+                showStep();
+
+            }
+
+        }
+
+
+        function previousStep() {
+
+            pauseAnimation();
+
+            if (currentStep > 0) {
+
+                currentStep--;
+
+                document.getElementById("finalResult").classList.remove("show");
+
+                showStep();
+
+            }
+
+        }
+
+
+        function restartAnimation() {
+
+            pauseAnimation();
+
+            if (animationSteps.length === 0) return;
+
+            currentStep = 0;
+
+            document.getElementById("finalResult").classList.remove("show");
+
+            showStep();
+
+        }
+
+
+        function showError(message) {
+
+            document.getElementById("visualResult").innerHTML = `
+                <h3>Input Error</h3>
+                <p>${escapeHTML(message)}</p>
+            `;
+
+        }
+
+
+        function resetVisualization() {
+
+            pauseAnimation();
+
+            animationSteps = [];
+
+            currentStep = 0;
+
+            finalMessage = "";
+
+            originalMessage = "";
+
+            currentKey = "";
+
+            currentDecrypt = false;
+
+            document.getElementById("visualInput").value = "";
+
+            document.getElementById("visualKey").value = "";
+
+            document.getElementById("visualResult").innerHTML = `
+                <h3>Visualization Result</h3>
+                <p>Your result will appear here.</p>
+            `;
+
+            document.getElementById("finalResult").classList.remove("show");
+
+            document.getElementById("pairAnimation").innerHTML = `
+                <div class="pair-box">
+                    <div class="pair-letter">?</div>
+                    <div class="pair-letter">?</div>
+                </div>
+                <div class="pair-arrow">→</div>
+                <div class="pair-box">
+                    <div class="pair-letter output">?</div>
+                    <div class="pair-letter output">?</div>
+                </div>
+            `;
+
+            document.getElementById("animationInfo").textContent =
+                "Enter a message and keyword, then click Encrypt or Decrypt.";
+
+            document.getElementById("animationStatus").textContent = "Ready";
+
+            document.getElementById("stepCounter").textContent = "Pair 0 / 0";
+
+            document.getElementById("ruleLabel").textContent =
+                "Waiting for input";
+
+            document.getElementById("progressFill").style.width = "0%";
+
+            document.getElementById("stepsContainer").innerHTML = `
+                <h3>Transformation Steps</h3>
+                <p class="visual-note">
+                    The transformation steps will appear here.
+                </p>
+            `;
+
+            matrix = [];
+
+            document.getElementById("matrixGrid").innerHTML = "";
+
+            document.getElementById("previousButton").disabled = true;
+
+            document.getElementById("nextButton").disabled = true;
+
+        }
+
+
+        document.getElementById("previousButton").onclick = previousStep;
+
+        document.getElementById("nextButton").onclick = nextStep;
+
+    </script>
+
+</body>
+</html>

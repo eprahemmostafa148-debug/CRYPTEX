@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRYPTEX | Classical Cryptography</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .lesson-container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .lesson-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .lesson-header h1 {
+            color: #E8F0F7;
+            margin: 15px 0;
+        }
+
+        .lesson-header h1 span {
+            color: #20C982;
+        }
+
+        .lesson-header p {
+            color: #91A4B8;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .lesson-label {
+            color: #20C982;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .lesson-section {
+            background: #111F32;
+            border: 1px solid #26384C;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 22px;
+        }
+
+        .lesson-section h2 {
+            color: #20C982;
+            margin-bottom: 18px;
+        }
+
+        .lesson-section h3 {
+            color: #E8F0F7;
+            margin: 18px 0 10px;
+        }
+
+        .lesson-section p {
+            color: #C2D0DD;
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+
+        .lesson-section ul {
+            color: #C2D0DD;
+            line-height: 2;
+            padding-left: 25px;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .concept-card {
+            background: #14263B;
+            border: 1px solid #26384C;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .concept-card h3 {
+            color: #20C982;
+            margin: 0 0 10px;
+        }
+
+        .concept-card p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .example-box {
+            background: #0A1626;
+            border-left: 4px solid #20C982;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .example-box p {
+            margin: 8px 0;
+        }
+
+        .example-value {
+            color: #20C982;
+            font-weight: bold;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            color: #C2D0DD;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #26384C;
+            padding: 13px;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            background: #14263B;
+            color: #20C982;
+        }
+
+        .cipher-card {
+            background: #14263B;
+            border: 1px solid #26384C;
+            border-radius: 12px;
+            padding: 22px;
+            margin-top: 18px;
+        }
+
+        .cipher-card h3 {
+            color: #20C982;
+            margin-top: 0;
+        }
+
+        .quiz-question {
+            background: #14263B;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-question h3 {
+            color: #E8F0F7;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .quiz-option {
+            display: block;
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 9px 0;
+            color: #C2D0DD;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quiz-option:hover {
+            border-color: #20C982;
+        }
+
+        .quiz-option.correct-answer {
+            border-color: #20C982;
+            background: rgba(32, 201, 130, 0.12);
+            color: #20C982;
+        }
+
+        .quiz-option.wrong-answer {
+            border-color: #F87171;
+            background: rgba(248, 113, 113, 0.12);
+            color: #F87171;
+        }
+
+        .quiz-feedback {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .quiz-feedback.correct {
+            color: #20C982;
+        }
+
+        .quiz-feedback.wrong {
+            color: #F87171;
+        }
+
+        .quiz-option input {
+            margin-right: 10px;
+            accent-color: #20C982;
+        }
+
+        .quiz-button {
+            background: #20C982;
+            color: #0A1626;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .quiz-button:hover {
+            opacity: 0.9;
+        }
+
+        .quiz-result {
+            margin-top: 20px;
+            color: #E8F0F7;
+            line-height: 1.8;
+            font-weight: 600;
+        }
+
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .lesson-navigation a {
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .lesson-section {
+                padding: 20px;
+            }
+
+            .comparison-table {
+                font-size: 13px;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="workspace.html">Workspace</a>
+        </nav>
+
+        <a href="learning.html" class="nav-button">
+            Learning Center
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <div class="lesson-container">
+
+            <!-- Lesson Header -->
+
+            <div class="lesson-header">
+
+                <span class="lesson-label">
+                    LEARNING CENTER / LESSON 02
+                </span>
+
+                <h1>
+                    Classical <span>Cryptography</span>
+                </h1>
+
+                <p>
+                    Explore traditional encryption techniques,
+                    understand how classical ciphers work,
+                    and discover the foundations of modern cryptography.
+                </p>
+
+            </div>
+
+
+            <!-- Section 1 -->
+
+            <section class="lesson-section">
+
+                <h2>01. What is Classical Cryptography?</h2>
+
+                <p>
+                    Classical cryptography refers to traditional methods
+                    used to protect messages before modern computer-based
+                    encryption systems became common.
+                </p>
+
+                <p>
+                    These techniques usually transform letters or
+                    rearrange their positions using simple rules
+                    and secret keys.
+                </p>
+
+                <div class="example-box">
+
+                    <p><strong>Simple Example:</strong></p>
+
+                    <p>
+                        Original Message:
+                        <span class="example-value">HELLO</span>
+                    </p>
+
+                    <p>
+                        Encrypted Message:
+                        <span class="example-value">KHOOR</span>
+                    </p>
+
+                    <p>
+                        This is an example of the Caesar Cipher
+                        with a shift value of 3.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Section 2 -->
+
+            <section class="lesson-section">
+
+                <h2>02. Main Types of Classical Ciphers</h2>
+
+                <p>
+                    Classical ciphers are commonly divided into
+                    two main categories based on how they transform
+                    the original message.
+                </p>
+
+                <div class="concept-grid">
+
+                    <div class="concept-card">
+
+                        <h3>Substitution Cipher</h3>
+
+                        <p>
+                            Replaces each letter or group of letters
+                            with another letter or symbol.
+                            The original positions are generally preserved.
+                        </p>
+
+                    </div>
+
+                    <div class="concept-card">
+
+                        <h3>Transposition Cipher</h3>
+
+                        <p>
+                            Rearranges the positions of characters
+                            without changing the actual characters.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <table class="comparison-table">
+
+                    <tr>
+                        <th>Feature</th>
+                        <th>Substitution</th>
+                        <th>Transposition</th>
+                    </tr>
+
+                    <tr>
+                        <td>Operation</td>
+                        <td>Replaces characters</td>
+                        <td>Rearranges characters</td>
+                    </tr>
+
+                    <tr>
+                        <td>Letters</td>
+                        <td>Changed</td>
+                        <td>Remain the same</td>
+                    </tr>
+
+                    <tr>
+                        <td>Example</td>
+                        <td>Caesar Cipher</td>
+                        <td>Rail Fence Cipher</td>
+                    </tr>
+
+                </table>
+
+            </section>
+
+
+            <!-- Section 3 -->
+
+            <section class="lesson-section">
+
+                <h2>03. Caesar Cipher</h2>
+
+                <p>
+                    Caesar Cipher is one of the simplest substitution
+                    ciphers. It shifts every letter in the message
+                    by a fixed number of positions in the alphabet.
+                </p>
+
+                <div class="cipher-card">
+
+                    <h3>How It Works</h3>
+
+                    <p>
+                        If the shift value is 3, every letter moves
+                        three positions forward.
+                    </p>
+
+                    <div class="example-box">
+
+                        <p>Plaintext: <span class="example-value">HELLO</span></p>
+
+                        <p>Ciphertext: <span class="example-value">KHOOR</span></p>
+
+                        <p>Key: <span class="example-value">3</span></p>
+
+                    </div>
+
+                    <p>
+                        To decrypt the message, the receiver shifts
+                        the letters three positions backward.
+                    </p>
+
+                </div>
+
+                <div class="cipher-card">
+
+                    <h3>Characteristics</h3>
+
+                    <ul>
+                        <li>Uses a single numerical shift key.</li>
+                        <li>Easy to understand and implement.</li>
+                        <li>Has only 25 possible non-zero shifts.</li>
+                        <li>Vulnerable to brute-force attacks.</li>
+                    </ul>
+
+                </div>
+
+                <div class="example-box">
+
+                    <p>
+                        <strong>Try It Yourself:</strong>
+                    </p>
+
+                    <p>
+                        Open the Caesar Cipher tool in CRYPTEX
+                        and experiment with different shift values.
+                    </p>
+
+                    <p>
+                        <a href="caesar.html" class="primary-button">
+                            Open Caesar Cipher →
+                        </a>
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Section 4 -->
+
+            <section class="lesson-section">
+
+                <h2>04. Playfair Cipher</h2>
+
+                <p>
+                    Playfair Cipher is a classical digraph substitution
+                    cipher. Instead of encrypting one letter at a time,
+                    it encrypts pairs of letters.
+                </p>
+
+                <div class="cipher-card">
+
+                    <h3>How It Works</h3>
+
+                    <p>
+                        Playfair uses a 5 × 5 letter matrix generated
+                        from a secret keyword.
+                    </p>
+
+                    <p>
+                        The message is divided into pairs of letters.
+                        Each pair is encrypted according to its
+                        positions in the matrix.
+                    </p>
+
+                    <div class="example-box">
+
+                        <p><strong>Important Rules:</strong></p>
+
+                        <ul>
+                            <li>Same-row letters move one position to the right.</li>
+                            <li>Same-column letters move one position down.</li>
+                            <li>Rectangle letters use the opposite corners.</li>
+                            <li>The letters I and J usually share one position.</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="cipher-card">
+
+                    <h3>Characteristics</h3>
+
+                    <ul>
+                        <li>Encrypts two letters at a time.</li>
+                        <li>Uses a 5 × 5 key matrix.</li>
+                        <li>Provides more complexity than Caesar Cipher.</li>
+                        <li>Still vulnerable to modern cryptanalysis.</li>
+                    </ul>
+
+                </div>
+
+                <div class="example-box">
+
+                    <p>
+                        <strong>Try It Yourself:</strong>
+                    </p>
+
+                    <p>
+                        Experiment with different keywords
+                        using the Playfair Cipher tool.
+                    </p>
+
+                    <p>
+                        <a href="playfair.html" class="primary-button">
+                            Open Playfair Cipher →
+                        </a>
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Section 5 -->
+
+            <section class="lesson-section">
+
+                <h2>05. Hill Cipher</h2>
+
+                <p>
+                    Hill Cipher is a polygraphic substitution cipher
+                    that uses linear algebra and matrix multiplication
+                    to encrypt groups of letters.
+                </p>
+
+                <div class="cipher-card">
+
+                    <h3>How It Works</h3>
+
+                    <p>
+                        Letters are converted into numerical values,
+                        usually from 0 to 25.
+                    </p>
+
+                    <p>
+                        The numbers are grouped into vectors and
+                        multiplied by a secret key matrix.
+                        The result is calculated modulo 26.
+                    </p>
+
+                    <div class="example-box">
+
+                        <p><strong>Basic Formula:</strong></p>
+
+                        <p class="example-value">
+                            C = K × P (mod 26)
+                        </p>
+
+                        <p>
+                            Where:
+                        </p>
+
+                        <ul>
+                            <li>C = Ciphertext vector.</li>
+                            <li>K = Key matrix.</li>
+                            <li>P = Plaintext vector.</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="cipher-card">
+
+                    <h3>Characteristics</h3>
+
+                    <ul>
+                        <li>Uses matrix multiplication.</li>
+                        <li>Encrypts multiple letters together.</li>
+                        <li>Requires a valid invertible key matrix.</li>
+                        <li>Introduces mathematical concepts into cryptography.</li>
+                    </ul>
+
+                </div>
+
+                <div class="example-box">
+
+                    <p>
+                        <strong>Try It Yourself:</strong>
+                    </p>
+
+                    <p>
+                        Explore matrix-based encryption
+                        using the Hill Cipher tool.
+                    </p>
+
+                    <p>
+                        <a href="hill.html" class="primary-button">
+                            Open Hill Cipher →
+                        </a>
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Section 6 -->
+
+            <section class="lesson-section">
+
+                <h2>06. Advantages and Limitations</h2>
+
+                <div class="concept-grid">
+
+                    <div class="concept-card">
+
+                        <h3>Advantages</h3>
+
+                        <ul>
+                            <li>Easy to understand.</li>
+                            <li>Useful for learning cryptography basics.</li>
+                            <li>Introduces important encryption concepts.</li>
+                            <li>Can be implemented with simple programs.</li>
+                        </ul>
+
+                    </div>
+
+                    <div class="concept-card">
+
+                        <h3>Limitations</h3>
+
+                        <ul>
+                            <li>Limited key spaces in many classical ciphers.</li>
+                            <li>Vulnerable to frequency analysis.</li>
+                            <li>Not suitable for modern sensitive data.</li>
+                            <li>Can be broken using modern techniques.</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Knowledge Check -->
+
+            <section class="lesson-section">
+
+                <h2>07. Knowledge Check</h2>
+
+                <p>
+                    Test your understanding of Classical Cryptography.
+                    Choose the correct answer for each question.
+                </p>
+
+
+                <div class="quiz-question">
+
+                    <h3>Question 1: What does a substitution cipher do?</h3>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="a">
+                        Rearranges the positions of letters
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="b">
+                        Replaces letters with other letters
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="c">
+                        Deletes letters from the message
+                    </label>
+
+                </div>
+
+
+                <div class="quiz-question">
+
+                    <h3>Question 2: What is the shift value in the example HELLO → KHOOR?</h3>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="a">
+                        1
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="b">
+                        2
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="c">
+                        3
+                    </label>
+
+                </div>
+
+
+                <div class="quiz-question">
+
+                    <h3>Question 3: How many letters does Playfair encrypt at a time?</h3>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="a">
+                        One letter
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="b">
+                        Two letters
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="c">
+                        Three letters
+                    </label>
+
+                </div>
+
+
+                <div class="quiz-question">
+
+                    <h3>Question 4: Which mathematical operation is used in Hill Cipher?</h3>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="a">
+                        Matrix multiplication
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="b">
+                        Sorting
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q4" value="c">
+                        Division only
+                    </label>
+
+                </div>
+
+
+                <div class="quiz-question">
+
+                    <h3>Question 5: Are classical ciphers secure for modern sensitive data?</h3>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="a">
+                        Yes
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio" name="q5" value="b">
+                        No
+                    </label>
+
+                </div>
+
+
+                <button class="quiz-button" onclick="checkQuiz()">
+                    Submit Answers
+                </button>
+
+                <div class="quiz-result" id="quizResult"></div>
+
+            </section>
+
+
+            <!-- Lesson Navigation -->
+
+            <div class="lesson-navigation">
+
+                <a href="learning.html" class="secondary-button">
+                    ← Back to Learning Center
+                </a>
+
+                <a href="classical-cryptography.html" class="primary-button">
+                    Back to Lesson 02 ↑
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <p>Understand. Encrypt. Secure.</p>
+
+        <span class="copyright">
+            © 2026 CRYPTEX. All Rights Reserved.
+        </span>
+
+    </footer>
+
+
+    <script>
+
+        function checkQuiz() {
+
+            const answers = {
+                q1: "b",
+                q2: "c",
+                q3: "b",
+                q4: "a",
+                q5: "b"
+            };
+
+            const questions = document.querySelectorAll(".quiz-question");
+
+            let score = 0;
+            let unanswered = 0;
+
+            // Remove previous feedback and colors
+
+            questions.forEach(question => {
+
+                question.querySelectorAll(".quiz-option").forEach(option => {
+                    option.classList.remove("correct-answer", "wrong-answer");
+                });
+
+                const oldFeedback = question.querySelector(".quiz-feedback");
+
+                if (oldFeedback) {
+                    oldFeedback.remove();
+                }
+
+            });
+
+            // Check unanswered questions
+
+            for (let questionName in answers) {
+
+                const selected = document.querySelector(
+                    'input[name="' + questionName + '"]:checked'
+                );
+
+                if (!selected) {
+                    unanswered++;
+                }
+
+            }
+
+            const result = document.getElementById("quizResult");
+
+            if (unanswered > 0) {
+
+                result.textContent =
+                    "Please answer all questions before submitting.";
+
+                result.style.color = "#FF9F43";
+
+                return;
+
+            }
+
+            // Evaluate answers
+
+            questions.forEach((question, index) => {
+
+                const questionName = "q" + (index + 1);
+                const correctAnswer = answers[questionName];
+
+                const selected = question.querySelector(
+                    'input[name="' + questionName + '"]:checked'
+                );
+
+                const correctInput = question.querySelector(
+                    'input[name="' + questionName + '"][value="' + correctAnswer + '"]'
+                );
+
+                const correctLabel = correctInput.closest(".quiz-option");
+
+                correctLabel.classList.add("correct-answer");
+
+                const feedback = document.createElement("div");
+
+                feedback.classList.add("quiz-feedback");
+
+                if (selected.value === correctAnswer) {
+
+                    score++;
+
+                    feedback.classList.add("correct");
+
+                    feedback.textContent = "Correct! Well done.";
+
+                } else {
+
+                    selected.closest(".quiz-option").classList.add("wrong-answer");
+
+                    feedback.classList.add("wrong");
+
+                    feedback.textContent =
+                        "Incorrect. Correct answer: " +
+                        correctLabel.textContent.trim();
+
+                }
+
+                question.appendChild(feedback);
+
+            });
+
+            // Show final score
+
+            result.textContent = "Your Score: " + score + " / 5";
+
+            result.style.color =
+                score >= 3 ? "#20C982" : "#FF9F43";
+
+            if (score === 5) {
+
+                result.textContent += " - Excellent work!";
+
+            } else if (score >= 3) {
+
+                result.textContent += " - Good job! Keep learning.";
+
+            } else {
+
+                result.textContent += " - Review the lesson and try again.";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRYPTEX | Hill Cipher Visualization</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .visual-container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .visual-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .visual-heading h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .visual-heading p {
+            color: #91A4B8;
+        }
+
+        .visual-card {
+            background: #14263B;
+            border: 1px solid #26384C;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .visual-card h2 {
+            margin-bottom: 20px;
+            font-size: 21px;
+            color: #E8F0F7;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #91A4B8;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 13px;
+            background: #0A1626;
+            color: #E8F0F7;
+            border: 1px solid #26384C;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: #20C982;
+        }
+
+        .matrix-inputs {
+            display: grid;
+            grid-template-columns: repeat(2, 75px);
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .matrix-inputs input {
+            width: 75px;
+            height: 65px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #20C982;
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 8px;
+        }
+
+        .action-buttons,
+        .control-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .action-buttons button,
+        .control-buttons button {
+            padding: 11px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .action-buttons button:hover,
+        .control-buttons button:hover {
+            transform: translateY(-2px);
+        }
+
+        .primary-btn {
+            background: #20C982;
+            color: #0A1626;
+        }
+
+        .secondary-btn {
+            background: #26384C;
+            color: #E8F0F7;
+        }
+
+        .visual-area {
+            text-align: center;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: #26384C;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #20C982;
+            transition: width 0.3s;
+        }
+
+        .step-counter {
+            color: #91A4B8;
+            margin-top: 10px;
+        }
+
+        .step-title {
+            color: #20C982;
+            font-size: 20px;
+            margin: 20px 0;
+        }
+
+        .calculation {
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            line-height: 2;
+            overflow-wrap: anywhere;
+            color: #E8F0F7;
+        }
+
+        .calculation strong {
+            color: #38BDF8;
+        }
+
+        .pair-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .pair-box {
+            min-width: 110px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #0A1626;
+            border: 1px solid #26384C;
+        }
+
+        .pair-box span {
+            display: block;
+            color: #91A4B8;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .pair-box strong {
+            font-size: 27px;
+            letter-spacing: 5px;
+            color: #20C982;
+        }
+
+        .matrix-display {
+            display: grid;
+            grid-template-columns: repeat(2, 65px);
+            gap: 8px;
+            justify-content: center;
+            margin: 15px auto;
+        }
+
+        .matrix-cell {
+            width: 65px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 7px;
+            font-size: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+            color: #E8F0F7;
+        }
+
+        .matrix-cell.active {
+            background: #20C982;
+            color: #0A1626;
+            transform: scale(1.08);
+        }
+
+        .step-description {
+            color: #91A4B8;
+            margin-top: 15px;
+            line-height: 1.7;
+        }
+
+        .final-result {
+            text-align: center;
+            padding: 25px;
+            margin-top: 25px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            background: #0A1626;
+            border: 1px solid #20C982;
+        }
+
+        .final-result h2 {
+            color: #20C982;
+            margin-bottom: 12px;
+        }
+
+        .final-result p {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            overflow-wrap: anywhere;
+            color: #E8F0F7;
+        }
+
+        .error-message {
+            color: #F87171;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .visual-heading h1 {
+                font-size: 28px;
+            }
+
+            .visual-card {
+                padding: 18px;
+            }
+
+            .pair-display {
+                gap: 12px;
+            }
+
+            .pair-box {
+                min-width: 95px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="workspace.html">Workspace</a>
+        </nav>
+
+        <a href="dashboard.html" class="nav-button">
+            Dashboard
+        </a>
+
+    </header>
+
+
+    <main class="visual-container">
+
+        <section class="visual-heading">
+
+            <span class="section-label">
+                INTERACTIVE CRYPTOGRAPHY
+            </span>
+
+            <h1>Hill Cipher <span>Visualization</span></h1>
+
+            <p>
+                Explore matrix-based encryption step by step.
+            </p>
+
+        </section>
+
+
+        <!-- Input Configuration -->
+
+        <section class="visual-card">
+
+            <h2>Input Configuration</h2>
+
+            <div class="input-group">
+
+                <label for="hillMessage">
+                    Enter Your Message
+                </label>
+
+                <textarea id="hillMessage" rows="3"
+                    placeholder="Enter a message...">HELP</textarea>
+
+            </div>
+
+            <h3 style="text-align:center; color:#91A4B8;">
+                2 × 2 Key Matrix
+            </h3>
+
+            <div class="matrix-inputs">
+
+                <input type="number" id="keyA" value="3">
+                <input type="number" id="keyB" value="3">
+                <input type="number" id="keyC" value="2">
+                <input type="number" id="keyD" value="5">
+
+            </div>
+
+            <div class="action-buttons">
+
+                <button class="primary-btn"
+                    onclick="startVisualization('encrypt')">
+                    Encrypt
+                </button>
+
+                <button class="secondary-btn"
+                    onclick="startVisualization('decrypt')">
+                    Decrypt
+                </button>
+
+            </div>
+
+            <p id="errorMessage" class="error-message"></p>
+
+        </section>
+
+
+        <!-- Key Matrix -->
+
+        <section class="visual-card">
+
+            <h2>Key Matrix</h2>
+
+            <div class="matrix-display" id="keyMatrixDisplay">
+
+                <div class="matrix-cell">3</div>
+                <div class="matrix-cell">3</div>
+                <div class="matrix-cell">2</div>
+                <div class="matrix-cell">5</div>
+
+            </div>
+
+            <p class="step-description" style="text-align:center;">
+                Each pair of letters is processed using matrix
+                multiplication modulo 26.
+            </p>
+
+        </section>
+
+
+        <!-- Interactive Visualization -->
+
+        <section class="visual-card visual-area">
+
+            <h2>Interactive Visualization</h2>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <p class="step-counter" id="stepCounter">
+                Step 0 of 0
+            </p>
+
+            <h3 class="step-title" id="stepTitle">
+                Waiting for input
+            </h3>
+
+            <div class="pair-display">
+
+                <div class="pair-box">
+                    <span>Input Pair</span>
+                    <strong id="inputPair">--</strong>
+                </div>
+
+                <div style="font-size:25px;color:#91A4B8;">
+                    →
+                </div>
+
+                <div class="pair-box">
+                    <span>Output Pair</span>
+                    <strong id="outputPair">--</strong>
+                </div>
+
+            </div>
+
+            <h3>Matrix Calculation</h3>
+
+            <div class="calculation" id="calculation">
+                Enter a message and press Encrypt or Decrypt to begin.
+            </div>
+
+            <p class="step-description" id="stepDescription">
+                Your transformation steps will appear here.
+            </p>
+
+            <div class="control-buttons">
+
+                <button class="secondary-btn" onclick="previousStep()">
+                    Previous
+                </button>
+
+                <button class="primary-btn" id="playButton"
+                    onclick="playAnimation()">
+                    Play
+                </button>
+
+                <button class="secondary-btn" onclick="pauseAnimation()">
+                    Pause
+                </button>
+
+                <button class="secondary-btn" onclick="nextStep()">
+                    Next
+                </button>
+
+                <button class="secondary-btn" onclick="restartAnimation()">
+                    Restart
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Final Result -->
+
+        <section class="final-result" id="finalResult" style="display:none;">
+
+            <h2>Final Result</h2>
+
+            <p id="finalResultText"></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <p>Understand. Encrypt. Secure.</p>
+
+        <span class="copyright">
+            © 2026 CRYPTEX. All Rights Reserved.
+        </span>
+
+    </footer>
+
+
+    <!-- Hill Cipher Visualization Script -->
+
+    <script>
+
+        let hillSteps = [];
+        let currentStep = 0;
+        let animationTimer = null;
+        let finalOutput = "";
+
+        function mod26(number) {
+            return ((number % 26) + 26) % 26;
+        }
+
+        function getMatrix() {
+
+            const a = Number(document.getElementById("keyA").value);
+            const b = Number(document.getElementById("keyB").value);
+            const c = Number(document.getElementById("keyC").value);
+            const d = Number(document.getElementById("keyD").value);
+
+            if (![a, b, c, d].every(Number.isInteger)) {
+                throw new Error("Please enter valid integer values in the key matrix.");
+            }
+
+            return [[a, b], [c, d]];
+        }
+
+        function getInverseMatrix(matrix) {
+
+            const [[a, b], [c, d]] = matrix;
+
+            const determinant = mod26(a * d - b * c);
+
+            let inverseDeterminant = -1;
+
+            for (let i = 0; i < 26; i++) {
+
+                if (mod26(determinant * i) === 1) {
+                    inverseDeterminant = i;
+                    break;
+                }
+
+            }
+
+            if (inverseDeterminant === -1) {
+                throw new Error(
+                    "Invalid key matrix. Its determinant must have a modular inverse modulo 26."
+                );
+            }
+
+            return [
+                [
+                    mod26(d * inverseDeterminant),
+                    mod26(-b * inverseDeterminant)
+                ],
+                [
+                    mod26(-c * inverseDeterminant),
+                    mod26(a * inverseDeterminant)
+                ]
+            ];
+        }
+
+        function letterToNumber(letter) {
+            return letter.charCodeAt(0) - 65;
+        }
+
+        function numberToLetter(number) {
+            return String.fromCharCode(mod26(number) + 65);
+        }
+
+        function makeStep(pair, result, matrix, operation, pairIndex) {
+
+            const x = letterToNumber(pair[0]);
+            const y = letterToNumber(pair[1]);
+
+            const first = mod26(matrix[0][0] * x + matrix[0][1] * y);
+            const second = mod26(matrix[1][0] * x + matrix[1][1] * y);
+
+            return {
+                pair,
+                result,
+                x,
+                y,
+                first,
+                second,
+                matrix,
+                operation,
+                pairIndex
+            };
+        }
+
+        function startVisualization(operation) {
+
+            pauseAnimation();
+
+            const error = document.getElementById("errorMessage");
+            error.textContent = "";
+
+            try {
+
+                const message = document.getElementById("hillMessage")
+                    .value.toUpperCase().replace(/[^A-Z]/g, "");
+
+                if (!message) {
+                    throw new Error("Please enter a message first.");
+                }
+
+                let matrix = getMatrix();
+
+                if (operation === "decrypt") {
+                    matrix = getInverseMatrix(matrix);
+                }
+
+                let preparedMessage = message;
+
+                if (operation === "encrypt" && preparedMessage.length % 2 !== 0) {
+                    preparedMessage += "X";
+                }
+
+                if (preparedMessage.length % 2 !== 0) {
+                    throw new Error("The encrypted message must contain an even number of letters.");
+                }
+
+                hillSteps = [];
+                finalOutput = "";
+
+                for (let i = 0; i < preparedMessage.length; i += 2) {
+
+                    const pair = preparedMessage.substring(i, i + 2);
+
+                    const x = letterToNumber(pair[0]);
+                    const y = letterToNumber(pair[1]);
+
+                    const first = mod26(matrix[0][0] * x + matrix[0][1] * y);
+                    const second = mod26(matrix[1][0] * x + matrix[1][1] * y);
+
+                    const result =
+                        numberToLetter(first) + numberToLetter(second);
+
+                    hillSteps.push(
+                        makeStep(pair, result, matrix, operation, i / 2)
+                    );
+
+                    finalOutput += result;
+
+                }
+
+                currentStep = 0;
+
+                document.getElementById("finalResult").style.display = "block";
+                document.getElementById("finalResultText").textContent = finalOutput;
+
+                document.getElementById("keyMatrixDisplay").innerHTML = `
+                    <div class="matrix-cell">${matrix[0][0]}</div>
+                    <div class="matrix-cell">${matrix[0][1]}</div>
+                    <div class="matrix-cell">${matrix[1][0]}</div>
+                    <div class="matrix-cell">${matrix[1][1]}</div>
+                `;
+
+                showStep();
+
+            } catch (err) {
+
+                error.textContent = err.message;
+
+                hillSteps = [];
+
+                document.getElementById("finalResult").style.display = "none";
+
+                resetVisualization();
+
+            }
+        }
+
+        function showStep() {
+
+            if (!hillSteps.length) return;
+
+            const step = hillSteps[currentStep];
+
+            document.getElementById("stepCounter").textContent =
+                `Step ${currentStep + 1} of ${hillSteps.length}`;
+
+            document.getElementById("progressFill").style.width =
+                `${((currentStep + 1) / hillSteps.length) * 100}%`;
+
+            document.getElementById("stepTitle").textContent =
+                step.operation === "encrypt"
+                    ? `Encrypting Pair ${currentStep + 1}`
+                    : `Decrypting Pair ${currentStep + 1}`;
+
+            document.getElementById("inputPair").textContent = step.pair;
+            document.getElementById("outputPair").textContent = step.result;
+
+            document.getElementById("calculation").innerHTML = `
+
+                <strong>Input Letters:</strong> ${step.pair}<br>
+
+                <strong>Convert to Numbers:</strong>
+                ${step.pair[0]} = ${step.x},
+                ${step.pair[1]} = ${step.y}<br><br>
+
+                <strong>First Row:</strong><br>
+
+                (${step.matrix[0][0]} × ${step.x}) +
+                (${step.matrix[0][1]} × ${step.y})
+                = ${step.matrix[0][0] * step.x + step.matrix[0][1] * step.y}<br>
+
+                <strong>Second Row:</strong><br>
+
+                (${step.matrix[1][0]} × ${step.x}) +
+                (${step.matrix[1][1]} × ${step.y})
+                = ${step.matrix[1][0] * step.x + step.matrix[1][1] * step.y}<br><br>
+
+                <strong>Apply Modulo 26:</strong><br>
+
+                ${step.first}, ${step.second}<br><br>
+
+                <strong>Output:</strong> ${step.result}
+
+            `;
+
+            document.getElementById("stepDescription").textContent =
+                `The pair ${step.pair} is converted into numbers, multiplied by the key matrix, and reduced modulo 26 to produce ${step.result}.`;
+
+            const cells = document.querySelectorAll(
+                "#keyMatrixDisplay .matrix-cell"
+            );
+
+            cells.forEach(cell => cell.classList.add("active"));
+
+            document.getElementById("outputPair").style.color = "#38BDF8";
+
+        }
+
+        function nextStep() {
+
+            if (!hillSteps.length) return;
+
+            pauseAnimation();
+
+            if (currentStep < hillSteps.length - 1) {
+
+                currentStep++;
+
+                showStep();
+
+            }
+        }
+
+        function previousStep() {
+
+            if (!hillSteps.length) return;
+
+            pauseAnimation();
+
+            if (currentStep > 0) {
+
+                currentStep--;
+
+                showStep();
+
+            }
+        }
+
+        function playAnimation() {
+
+            if (!hillSteps.length) return;
+
+            pauseAnimation();
+
+            if (currentStep >= hillSteps.length - 1) {
+
+                currentStep = 0;
+
+                showStep();
+
+            }
+
+            animationTimer = setInterval(() => {
+
+                if (currentStep < hillSteps.length - 1) {
+
+                    currentStep++;
+
+                    showStep();
+
+                } else {
+
+                    pauseAnimation();
+
+                }
+
+            }, 1500);
+
+        }
+
+        function pauseAnimation() {
+
+            if (animationTimer) {
+
+                clearInterval(animationTimer);
+
+                animationTimer = null;
+
+            }
+        }
+
+        function restartAnimation() {
+
+            pauseAnimation();
+
+            if (!hillSteps.length) return;
+
+            currentStep = 0;
+
+            showStep();
+
+        }
+
+        function resetVisualization() {
+
+            pauseAnimation();
+
+            document.getElementById("stepCounter").textContent = "Step 0 of 0";
+
+            document.getElementById("stepTitle").textContent = "Waiting for input";
+
+            document.getElementById("inputPair").textContent = "--";
+
+            document.getElementById("outputPair").textContent = "--";
+
+            document.getElementById("progressFill").style.width = "0%";
+
+            document.getElementById("calculation").textContent =
+                "Enter a message and press Encrypt or Decrypt to begin.";
+
+            document.getElementById("stepDescription").textContent =
+                "Your transformation steps will appear here.";
+
+        }
+
+    </script>
+
+</body>
+</html>

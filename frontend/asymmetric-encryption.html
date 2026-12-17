@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRYPTEX | Asymmetric Encryption</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .lesson-container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .lesson-section {
+            background: #14263B;
+            border: 1px solid #26384C;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .lesson-section h2 {
+            color: #20C982;
+            margin-bottom: 18px;
+        }
+
+        .lesson-section h3 {
+            color: #38BDF8;
+            margin: 20px 0 10px;
+        }
+
+        .lesson-section p,
+        .lesson-section li {
+            color: #91A4B8;
+            line-height: 1.8;
+        }
+
+        .lesson-section ul {
+            padding-left: 25px;
+        }
+
+        .lesson-highlight {
+            background: #0A1626;
+            border-left: 4px solid #20C982;
+            padding: 18px;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #E8F0F7;
+            line-height: 1.8;
+        }
+
+        .key-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .key-box {
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 10px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .key-box h3 {
+            color: #20C982;
+            margin-bottom: 12px;
+        }
+
+        .key-box p {
+            color: #91A4B8;
+            line-height: 1.7;
+        }
+
+        .flow-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .flow-box {
+            background: #0A1626;
+            border: 1px solid #20C982;
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            color: #E8F0F7;
+            min-width: 130px;
+        }
+
+        .flow-box p {
+            margin-top: 7px;
+        }
+
+        .flow-arrow {
+            color: #20C982;
+            font-size: 25px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            color: #E8F0F7;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 13px;
+            border: 1px solid #26384C;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            color: #20C982;
+            background: #0A1626;
+        }
+
+        .comparison-table td {
+            color: #91A4B8;
+        }
+
+        .quiz-question {
+            margin-bottom: 25px;
+        }
+
+        .quiz-question h3 {
+            color: #E8F0F7;
+            margin-bottom: 12px;
+        }
+
+        .quiz-option {
+            display: block;
+            padding: 12px;
+            margin: 8px 0;
+            background: #0A1626;
+            border: 1px solid #26384C;
+            border-radius: 8px;
+            color: #91A4B8;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quiz-option:hover {
+            border-color: #20C982;
+        }
+
+        .quiz-option input {
+            margin-right: 8px;
+        }
+
+        .quiz-option.correct-answer {
+            border-color: #20C982;
+            background: rgba(32, 201, 130, 0.12);
+            color: #20C982;
+        }
+
+        .quiz-option.wrong-answer {
+            border-color: #F87171;
+            background: rgba(248, 113, 113, 0.12);
+            color: #F87171;
+        }
+
+        .quiz-feedback {
+            margin-top: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .quiz-result {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #0A1626;
+            color: #E8F0F7;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .lesson-link {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #20C982;
+            color: #0A1626;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 8px;
+        }
+
+        .lesson-link:hover {
+            opacity: 0.85;
+        }
+
+        @media (max-width: 600px) {
+            .lesson-section {
+                padding: 20px;
+            }
+
+            .comparison-table {
+                font-size: 13px;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 9px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="workspace.html">Workspace</a>
+        </nav>
+
+        <a href="learning.html" class="nav-button">
+            Learning Center
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <section class="algorithms-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    LESSON 04 / ASYMMETRIC ENCRYPTION
+                </span>
+
+                <h2>
+                    Asymmetric <span>Encryption</span>
+                </h2>
+
+                <p class="learning-intro">
+                    Discover how public and private keys work together
+                    to protect information and enable secure digital
+                    communication.
+                </p>
+
+            </div>
+
+
+            <div class="lesson-container">
+
+                <section class="lesson-section">
+
+                    <h2>1. What is Asymmetric Encryption?</h2>
+
+                    <p>
+                        Asymmetric encryption is a cryptographic method
+                        that uses two mathematically related keys:
+                        a public key and a private key.
+                    </p>
+
+                    <div class="lesson-highlight">
+                        The public key can be shared with others,
+                        while the private key must remain secret
+                        and protected by its owner.
+                    </div>
+
+                    <h3>Main Characteristics</h3>
+
+                    <ul>
+                        <li>Uses a pair of related keys.</li>
+                        <li>The public key can be shared openly.</li>
+                        <li>The private key must remain confidential.</li>
+                        <li>Supports encryption, digital signatures, and key establishment.</li>
+                        <li>Generally requires more computation than symmetric encryption.</li>
+                    </ul>
+
+                </section>
+
+
+                <section class="lesson-section">
+
+                    <h2>2. Public Key vs Private Key</h2>
+
+                    <p>
+                        Each key has a different role in asymmetric
+                        cryptography.
+                    </p>
+
+                    <div class="key-container">
+
+                        <div class="key-box">
+
+                            <h3>Public Key</h3>
+
+                            <p>
+                                Shared with other people.
+                                It can be used to encrypt data
+                                for the key owner or verify
+                                their digital signature.
+                            </p>
+
+                        </div>
+
+                        <div class="key-box">
+
+                            <h3>Private Key</h3>
+
+                            <p>
+                                Kept secret by its owner.
+                                It can be used to decrypt data
+                                encrypted for that owner or
+                                create digital signatures.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <section class="lesson-section">
+
+                    <h2>3. How Does Asymmetric Encryption Work?</h2>
+
+                    <p>
+                        When someone wants to send confidential
+                        information to a receiver, they encrypt
+                        the message using the receiver's public key.
+                        The receiver then decrypts it using
+                        their corresponding private key.
+                    </p>
+
+                    <div class="flow-container">
+
+                        <div class="flow-box">
+                            <strong>Plaintext</strong>
+                            <p>Original Message</p>
+                        </div>
+
+                        <span class="flow-arrow">→</span>
+
+                        <div class="flow-box">
+                            <strong>Public Key</strong>
+                            <p>Encryption</p>
+                        </div>
+
+                        <span class="flow-arrow">→</span>
+
+                        <div class="flow-box">
+                            <strong>Ciphertext</strong>
+                            <p>Encrypted Message</p>
+                        </div>
+
+                    </div>
+
+                    <div class="flow-container">
+
+                        <div class="flow-box">
+                            <strong>Ciphertext</strong>
+                            <p>Encrypted Message</p>
+                        </div>
+
+                        <span class="flow-arrow">→</span>
+
+                        <div class="flow-box">
+                            <strong>Private Key</strong>
+                            <p>Decryption</p>
+                        </div>
+
+                        <span class="flow-arrow">→</span>
+
+                        <div class="flow-box">
+                            <strong>Plaintext</strong>
+                            <p>Original Message</p>
+                        </div>
+
+                    </div>
+
+                    <div class="lesson-highlight">
+                        Important: The sender uses the receiver's public
+                        key, not their own public key, when encrypting
+                        a confidential message for that receiver.
+                    </div>
+
+                </section>
+
+
+                <section class="lesson-section">
+
+                    <h2>4. RSA - Rivest-Shamir-Adleman</h2>
+
+                    <p>
+                        RSA is a widely known asymmetric cryptographic
+                        algorithm. Its security relies on the mathematical
+                        difficulty of factoring large numbers.
+                    </p>
+
+                    <h3>RSA Key Generation</h3>
+
+                    <ul>
+                        <li>Choose two prime numbers: p and q.</li>
+                        <li>Calculate n = p × q.</li>
+                        <li>Calculate φ(n) = (p − 1) × (q − 1).</li>
+                        <li>Choose a public exponent e.</li>
+                        <li>Calculate the private exponent d.</li>
+                        <li>The public key is (e, n).</li>
+                        <li>The private key is (d, n).</li>
+                    </ul>
+
+                    <h3>RSA Operations</h3>
+
+                    <div class="lesson-highlight">
+                        Encryption: C = Mᵉ mod n
+                        <br><br>
+                        Decryption: M = Cᵈ mod n
+                    </div>
+
+                    <h3>RSA Characteristics</h3>
+
+                    <ul>
+                        <li>Uses public and private keys.</li>
+                        <li>Commonly uses large key sizes such as 2048 bits.</li>
+                        <li>Supports encryption and digital signatures.</li>
+                        <li>Requires secure padding schemes in practical applications.</li>
+                    </ul>
+
+                </section>
+
+
+                <section class="lesson-section">
+
+                    <h2>5. Digital Signatures</h2>
+
+                    <p>
+                        Digital signatures help verify the authenticity
+                        and integrity of digital messages or documents.
+                    </p>
+
+                    <h3>How Digital Signatures Work</h3>
+
+                    <ul>
+                        <li>The sender creates a digital signature using their private key.</li>
+                        <li>The receiver verifies the signature using the sender's public key.</li>
+                        <li>A valid signature helps confirm the message's origin and integrity.</li>
+                    </ul>
+
+                    <div class="lesson-highlight">
+                        Digital signatures are different from encryption.
+                        Their main purpose is authentication and integrity,
+                        not hiding the message content.
+                    </div>
+
+                </section>
+
+
+                <section class="lesson-section">
+
+                    <h2>6. Symmetric vs Asymmetric Encryption</h2>
+
+                    <table class="comparison-table">
+
+                        <tr>
+                            <th>Feature</th>
+                            <th>Symmetric</th>
+                            <th>Asymmetric</th>
+                        </tr>
+
+                        <tr>
+                            <td>Keys</td>
+                            <td>One shared secret key</td>
+                            <td>Public and private keys</td>
+                        </tr>
+
+                        <tr>
+                            <td>Performance</td>
+                            <td>Generally faster</td>
+                            <td>Generally slower</td>
+                        </tr>
+
+                        <tr>
+                            <td>Key Distribution</td>
+                            <td>Secret key must be shared securely</td>
+                            <td>Public key can be shared openly</td>
+                        </tr>
+
+                        <tr>
+                            <td>Examples</td>
+                            <td>AES and DES</td>
+                            <td>RSA</td>
+                        </tr>
+
+                        <tr>
+                            <td>Common Uses</td>
+                            <td>Encrypting large amounts of data</td>
+                            <td>Key establishment and digital signatures</td>
+                        </tr>
+
+                    </table>
+
+                </section>
+
+
+                <section class="lesson-section">
+
+                    <h2>7. Advantages and Limitations</h2>
+
+                    <h3>Advantages</h3>
+
+                    <ul>
+                        <li>Public keys can be shared without revealing private keys.</li>
+                        <li>Supports digital signatures.</li>
+                        <li>Helps establish secure communication.</li>
+                    </ul>
+
+                    <h3>Limitations</h3>
+
+                    <ul>
+                        <li>Slower than symmetric encryption for large data.</li>
+                        <li>Requires more computational resources.</li>
+                        <li>Public keys need authentication to prevent impersonation attacks.</li>
+                    </ul>
+
+                </section>
+
+
+                <section class="lesson-section">
+
+                    <h2>8. Knowledge Check</h2>
+
+                    <p>
+                        Test your understanding of asymmetric encryption.
+                        Select the correct answer for each question.
+                    </p>
+
+                    <form id="lessonQuiz">
+
+                        <div class="quiz-question" data-answer="b">
+
+                            <h3>Q1. How many keys does asymmetric encryption use?</h3>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q1" value="a">
+                                One shared key
+                            </label>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q1" value="b">
+                                Two related keys
+                            </label>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q1" value="c">
+                                Three secret keys
+                            </label>
+
+                        </div>
+
+
+                        <div class="quiz-question" data-answer="a">
+
+                            <h3>Q2. Which key must remain secret?</h3>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q2" value="a">
+                                Private Key
+                            </label>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q2" value="b">
+                                Public Key
+                            </label>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q2" value="c">
+                                Both keys are public
+                            </label>
+
+                        </div>
+
+
+                        <div class="quiz-question" data-answer="c">
+
+                            <h3>Q3. Which algorithm is an example of asymmetric encryption?</h3>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q3" value="a">
+                                AES
+                            </label>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q3" value="b">
+                                DES
+                            </label>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q3" value="c">
+                                RSA
+                            </label>
+
+                        </div>
+
+
+                        <div class="quiz-question" data-answer="b">
+
+                            <h3>Q4. Which key decrypts a message encrypted with the receiver's public key?</h3>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q4" value="a">
+                                Sender's public key
+                            </label>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q4" value="b">
+                                Receiver's private key
+                            </label>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q4" value="c">
+                                Receiver's public key
+                            </label>
+
+                        </div>
+
+
+                        <div class="quiz-question" data-answer="a">
+
+                            <h3>Q5. What is a main purpose of digital signatures?</h3>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q5" value="a">
+                                Verify authenticity and integrity
+                            </label>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q5" value="b">
+                                Hide all message content
+                            </label>
+
+                            <label class="quiz-option">
+                                <input type="radio" name="q5" value="c">
+                                Compress large files
+                            </label>
+
+                        </div>
+
+                        <button type="button" class="primary-button" onclick="checkQuiz()">
+                            Submit Answers
+                        </button>
+
+                        <div id="quizResult" class="quiz-result" style="display:none;"></div>
+
+                    </form>
+
+                </section>
+
+
+                <div class="lesson-navigation">
+
+                    <a href="symmetric-encryption.html" class="lesson-link">
+                        ← Previous Lesson
+                    </a>
+
+                    <a href="learning.html" class="lesson-link">
+                        Learning Center
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            CRYPT<span>EX</span>
+        </a>
+
+        <p>Understand. Encrypt. Secure.</p>
+
+        <span class="copyright">
+            © 2026 CRYPTEX. All Rights Reserved.
+        </span>
+
+    </footer>
+
+
+    <script>
+
+        function checkQuiz() {
+
+            const questions = document.querySelectorAll(".quiz-question");
+
+            let score = 0;
+            let unanswered = false;
+
+            questions.forEach(question => {
+
+                const correctAnswer = question.dataset.answer;
+                const selected = question.querySelector("input:checked");
+                const options = question.querySelectorAll(".quiz-option");
+
+                options.forEach(option => {
+                    option.classList.remove("correct-answer", "wrong-answer");
+                });
+
+                const oldFeedback = question.querySelector(".quiz-feedback");
+
+                if (oldFeedback) {
+                    oldFeedback.remove();
+                }
+
+                if (!selected) {
+                    unanswered = true;
+                    return;
+                }
+
+                if (selected.value === correctAnswer) {
+                    score++;
+
+                    selected.closest(".quiz-option").classList.add("correct-answer");
+
+                } else {
+
+                    selected.closest(".quiz-option").classList.add("wrong-answer");
+
+                    const correctInput = question.querySelector(
+                        `input[value="${correctAnswer}"]`
+                    );
+
+                    correctInput.closest(".quiz-option").classList.add("correct-answer");
+
+                    const feedback = document.createElement("p");
+
+                    feedback.className = "quiz-feedback";
+                    feedback.textContent =
+                        "Incorrect. The correct answer is: " +
+                        correctInput.closest(".quiz-option").textContent.trim();
+
+                    question.appendChild(feedback);
+                }
+
+            });
+
+            const result = document.getElementById("quizResult");
+
+            result.style.display = "block";
+
+            if (unanswered) {
+                result.textContent =
+                    "Please answer all questions before submitting your quiz.";
+
+                return;
+            }
+
+            let message = "";
+
+            if (score === 5) {
+                message = "Excellent! You have mastered this lesson.";
+            } else if (score >= 3) {
+                message = "Good job! Keep practicing to improve.";
+            } else {
+                message = "Keep learning! Review the lesson and try again.";
+            }
+
+            result.textContent =
+                "Your Score: " + score + " / 5. " + message;
+
+        }
+
+    </script>
+
+</body>
+</html>
